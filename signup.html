@@ -158,7 +158,7 @@ $('form').onsubmit=e=>{e.preventDefault();const m=$('em').value.trim(),p=$('pw')
   if(mode==='reset')return run(async()=>{const w=await Account.reset(token,p);to('login');good(w==='preview'?'Preview: nothing was changed.':'Your new password is saved. Log in with it now.');return false});
   run(async()=>{await(log?Account.login(m,p):Account.signup(m,p));$('pw').value='';return true})};
 document.querySelectorAll('[data-up]').forEach(a=>a.onclick=e=>{e.preventDefault();sessionStorage.removeItem('pluck-next');if(mode!=='signup')to('signup');document.querySelector('.card').scrollIntoView({block:'center'});$('em').focus({preventScroll:true})});
-face(); Account.get().then(a=>{if(a&&mode!=='reset')return location.replace('dashboard.html');$('preview').hidden=Account.mode!=='preview'}).catch(e=>say(e.message));
+face(); Account.returned().then(()=>Account.get()).then(a=>{if(a&&mode!=='reset')return location.replace('dashboard.html');$('preview').hidden=Account.mode!=='preview'}).catch(e=>say(e.message));
 </script>
 </body>
 </html>
