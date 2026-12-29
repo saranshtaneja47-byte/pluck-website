@@ -130,9 +130,9 @@ footer h2{font:700 15px/1.6 "Manrope",system-ui,sans-serif;letter-spacing:0;text
 <header class="nav" id="nav">
   <a class="logo" href="#top">Pluck</a>
   <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
-  <nav class="links" id="links" aria-label="Main"><a href="#rules">Our rules</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
-  
-  <a class="pill line" id="join" href="signup.html">Join the list</a>
+  <nav class="links" id="links" aria-label="Main"><a href="#rules">Our rules</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a><a class="inmenu" id="login2" href="signup.html?login">Log in</a></nav>
+  <a class="login" id="login" href="signup.html?login">Log in</a>
+  <a class="pill line" id="join" href="signup.html">Sign up</a>
 </header>
 
 <main id="top" tabindex="-1">
@@ -149,7 +149,7 @@ footer h2{font:700 15px/1.6 "Manrope",system-ui,sans-serif;letter-spacing:0;text
         <input id="url" type="url" inputmode="url" aria-label="Video link" placeholder="Paste a YouTube or Instagram link" autocomplete="off">
         <button class="pill full">Get the sounds</button>
       </form>
-      <p class="msg" id="msg" role="status">Opening soon. Join the list and we’ll email you the day it does.</p>
+      <p class="msg" id="msg" role="status">Opening soon.</p>
     </div>
     <section class="demo" id="demo" aria-label="Example of how Pluck works">
       <ol class="steps" id="dsteps"><li>1. Paste a link</li><li>2. Pluck listens</li><li>3. Keep the sounds</li></ol>
@@ -181,8 +181,8 @@ footer h2{font:700 15px/1.6 "Manrope",system-ui,sans-serif;letter-spacing:0;text
 <section class="sec price" id="pricing">
   <h2>Pricing</h2>
   <div class="plans">
-    <div><h3>Free</h3><p class="cost"><b>$0</b></p><ul><li><b>Your first 3 videos are on us.</b> Keep every sound effect we find in them.</li><li><b>Your first sound-effect edit is on us too,</b> as soon as it launches.</li><li><mark>No credit card needed</mark></li></ul><a class="pill line" id="free" href="signup.html">Join the list</a></div>
-    <div><h3>Monthly</h3><p class="cost"><b>$10</b> a month</p><ul><li><b>Opens after early access</b></li><li>Get the sound effects out of other videos</li><li>Add sound effects to your own video (coming soon)</li><li>Cancel any time</li></ul><a class="pill" id="paid" href="signup.html">Join the list</a></div>
+    <div><h3>Free</h3><p class="cost"><b>$0</b></p><ul><li><b>Your first 3 videos are on us.</b> Keep every sound effect we find in them.</li><li><b>Your first sound-effect edit is on us too,</b> as soon as it launches.</li><li><mark>No credit card needed</mark></li></ul><a class="pill line" id="free" href="signup.html">Start free</a></div>
+    <div><h3>Monthly</h3><p class="cost"><b>$10</b> a month</p><ul><li><b>Opens after early access</b></li><li>Get the sound effects out of other videos</li><li>Add sound effects to your own video (coming soon)</li><li>Cancel any time</li></ul><a class="pill" id="paid" href="signup.html">Get early access</a></div>
   </div>
 </section>
 
@@ -205,14 +205,14 @@ footer h2{font:700 15px/1.6 "Manrope",system-ui,sans-serif;letter-spacing:0;text
   <h2>Your first 3 videos are on us</h2>
   <div class="row">
     <p>Paste a link and keep every sound effect we find. When adding sounds launches, your first edit is on us too. <mark>No credit card needed</mark></p>
-    <a class="pill" id="start" href="signup.html">Join the list</a>
+    <a class="pill" id="start" href="signup.html">Create a free account</a>
   </div>
 </section>
 </main>
 <footer>
   <div><h2>Pluck</h2><a href="about.html">About</a><a href="contact.html">Contact</a></div>
   <div><h2>Product</h2><a href="#rules">Our rules</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></div>
-  <div><h2>Account</h2><a href="signup.html">Join the list</a></div>
+  <div><h2>Account</h2><a href="signup.html">Sign up</a><a id="login3" href="signup.html?login">Log in</a></div>
   <div><h2>Small print</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="report.html">Report a problem</a></div>
   <p>Use videos you made or have permission to use. Sounds may belong to their makers.<br>© 2026 Pluck</p>
 </footer>
