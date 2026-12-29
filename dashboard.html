@@ -101,7 +101,7 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
 </style>
 </head>
 <body>
-<a class="skip" href="#content" onclick="event.preventDefault();document.getElementById('content').focus()">Skip to content</a>
+<a class="skip" href="#content" id="skip">Skip to content</a>
 <noscript><style>body{visibility:visible}.app{display:none}</style><p class="nojs">Pluck needs JavaScript, and it’s turned off in this browser. Turn it on in your browser settings, then reload this page.</p></noscript>
 <div class="app">
   <aside class="side">
@@ -276,6 +276,7 @@ addEventListener('hashchange',view);
   if(!A)return location.replace('signup.html?login');
   0;V=[];meter();list();view();document.body.classList.add('in');
   sessionStorage.removeItem('pluck-link')})();
+document.getElementById('skip').onclick=event=>{event.preventDefault();document.getElementById('content').focus()};
 </script>
 </body>
 </html>
