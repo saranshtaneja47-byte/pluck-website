@@ -35,14 +35,14 @@ header nav{display:flex;gap:24px;font-weight:600;font-size:15px}header nav a{tex
 .card{width:100%;max-width:440px;background:var(--panel);border-radius:12px;padding:30px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(21,24,29,.05)}
 .card h1{font-size:26px;text-align:center;line-height:1.25;font-weight:800;letter-spacing:-.01em}
 .saved{font-size:14px;color:var(--soft);margin-top:4px;overflow-wrap:anywhere}.saved b{color:var(--ink)}
-.with{display:grid;gap:10px;margin-top:20px}.with button{position:relative;min-height:46px;border-radius:8px;border:1px solid #87909B;font-weight:600;font-size:15px}.with button:hover{background:#ECEEF1;border-color:var(--ink)}.with svg{position:absolute;left:16px;top:12px;width:20px;height:20px}
+.with{display:grid;gap:10px;margin-top:20px}.with button{position:relative;padding:0 12px 0 56px;min-height:46px;border-radius:8px;border:1px solid #87909B;font-weight:600;font-size:15px}.with button:hover{background:#ECEEF1;border-color:var(--ink)}.with svg{position:absolute;left:16px;top:12px;width:20px;height:20px}
 .or{display:flex;align-items:center;gap:12px;margin:18px 0 2px;font-size:14px;color:var(--soft)}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}.field{position:relative}
 .field input{width:100%;height:46px;padding:0 14px;border:1px solid #87909B;border-radius:8px;background:#fff;font-size:16px}.field input:focus{outline:2px solid var(--ink);outline-offset:-1px}.field input[aria-invalid=true]{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot)}
 #pw{padding-right:70px}.eye{position:absolute;right:1px;top:1px;height:44px;padding:0 14px;font-size:14px;font-weight:600;color:var(--soft)}.eye:hover{color:var(--ink)}
 .hint{font-size:14px;color:var(--soft);margin-top:5px}
 .forgot{display:block;font-size:14px;font-weight:600;min-height:40px;text-decoration:underline;text-underline-offset:3px}
-.go{width:100%;min-height:48px;margin-top:16px;border-radius:8px;background:var(--go);color:#fff;font-weight:700}.go:hover{background:#A32C0A}.go:disabled{opacity:.6;cursor:default}
+.human{margin-top:16px;min-height:65px}.go{width:100%;min-height:48px;margin-top:16px;border-radius:8px;background:var(--go);color:#fff;font-weight:700}.go:hover{background:#A32C0A}.go:disabled{opacity:.6;cursor:default}
 .said{margin-top:10px;font-size:15px;font-weight:600;color:#B02C0D}.said.good{color:#1C6B40}.said:empty{display:none}
 .small{font-size:13px;line-height:1.5;color:var(--soft);margin-top:12px}
 .swap{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;text-align:center}.swap button{font-weight:700;min-height:40px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
@@ -54,7 +54,8 @@ footer{background:var(--panel);border-top:1px solid var(--line);color:var(--soft
 :root{--band:#C9390F;--on:#fff}[data-look=light]{--band:#fff;--on:#15181D}
 header{background:var(--band);color:var(--on);border:0;padding:0 max(20px,calc((100vw - 1200px)/2));box-shadow:0 1px 0 rgba(21,24,29,.14)}header :focus-visible{outline-color:var(--on)}#top{background:#fff;color:var(--ink)}
 .hero{padding-top:34px}.nocard{background:none;color:var(--ink);padding:0}.nocard svg{stroke:var(--go)}.card{padding:32px;box-shadow:0 1px 2px rgba(21,24,29,.05),0 24px 50px -30px rgba(21,24,29,.45)}.card h1{font-size:29px;letter-spacing:-.025em}
-.with [data-who=google]{min-height:54px;background:var(--ink);border:0;color:#fff;font-size:16px;font-weight:700}.with [data-who=google]:hover{background:#2B323B}.with [data-who=google] svg{left:4px;top:4px;width:46px;height:46px;padding:13px;background:#fff;border-radius:6px}
+.with [data-who=google]{min-height:54px;background:var(--ink);border:0;color:#fff;font-size:16px;font-weight:700}.with [data-who=google]:hover{background:#2B323B}@media (min-width:480px){.with button{padding:0 56px}}
+.with [data-who=google] svg{left:4px;top:4px;width:46px;height:46px;padding:13px;background:#fff;border-radius:6px}
 /* a small waveform on the button while it works */
 .go:disabled{opacity:1;color:transparent;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 20' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M4 8v4M10 5v10M16 2v16M22 6v8M28 3v14M34 6v8M40 8v4'%3E%3Canimate attributeName='d' dur='.9s' repeatCount='indefinite' values='M4 8v4M10 5v10M16 2v16M22 6v8M28 3v14M34 6v8M40 8v4;M4 5v10M10 8v4M16 6v8M22 2v16M28 7v6M34 3v14M40 6v8;M4 8v4M10 5v10M16 2v16M22 6v8M28 3v14M34 6v8M40 8v4'/%3E%3C/path%3E%3C/svg%3E") center/44px 20px no-repeat}
 .offer{text-align:center}.offer p+p{margin-top:6px;font-size:17px;text-wrap:balance}footer{background:#1B2027;color:#B4BCC6;border:0;padding:28px max(20px,calc((100vw - 1200px)/2)) 36px}footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}footer :focus-visible{outline-color:#FF8A63}
@@ -78,6 +79,7 @@ header{background:var(--band);color:var(--on);border:0;padding:0 max(20px,calc((
       <label for="pw" id="pl">Password</label><div class="field" id="pf"><input id="pw" type="password" autocomplete="new-password" maxlength="200" aria-describedby="ph"><button type="button" class="eye" id="eye" aria-label="Show password">Show</button></div>
       <p class="hint" id="ph">At least 8 characters</p>
       <button type="button" class="forgot" id="fp" hidden>Forgot password?</button>
+      <div class="human" id="hb" hidden></div>
       <button class="go" id="go">Create account</button>
       <p class="said" id="said" role="status"></p>
     </form>
@@ -104,10 +106,10 @@ function face(){
   document.title=mode==='signup'?TITLE:f[0]+' | Pluck';$('h').textContent=f[1];$('go').textContent=f[2];$('sq').textContent=f[3];$('swap').textContent=f[4];$('top').textContent=mode==='signup'?'Log in':'Sign up';
   $('saved').hidden=!link||!acc;$('with').hidden=$('or').hidden=!acc;$('el').hidden=$('ef').hidden=!em;$('pl').hidden=$('pf').hidden=!pw;$('pl').textContent=mode==='reset'?'New password':'Password';
   $('ph').hidden=log||!pw;$('agree').hidden=mode!=='signup';$('fp').hidden=!log;$('lead').hidden=mode!=='forgot';$('lead').textContent='Type your email and we’ll send you a link to choose a new one.';
-  $('pw').autocomplete=log?'current-password':'new-password';$('go').hidden=false;say('');document.querySelectorAll('.vb').forEach(e=>e.textContent=log?'Log in':'Sign up')}
+  $('pw').autocomplete=log?'current-password':'new-password';$('go').hidden=false;$('hb').hidden=mode==='reset'||Account.mode!=='early';say('');document.querySelectorAll('.vb').forEach(e=>e.textContent=log?'Log in':'Sign up')}
 function say(t,at){$('said').textContent=t;$('said').classList.remove('good');for(const i of['em','pw'])$(i).setAttribute('aria-invalid',i===at);if(at)$(at).focus()}
 function good(t){say(t);$('said').classList.add('good')}
-function to(m){mode=m;history.replaceState(null,'',m==='signup'?'signup.html':'signup.html?'+m);$('pw').value='';face();scrollTo(0,0)}
+function to(m){mode=m;history.replaceState(null,'',m==='signup'?'signup.html':'signup.html?'+m);$('pw').value='';face();scrollTo(0,0);if(m!=='reset')Account.showHuman($('hb')).catch(()=>{})}
 $('swap').onclick=()=>to(mode==='login'?'signup':'login');$('top').onclick=()=>to(mode==='signup'?'login':'signup');$('fp').onclick=()=>{to('forgot');$('em').focus({preventScroll:true})};
 $('eye').onclick=()=>{const s=$('pw').type==='password';$('pw').type=s?'text':'password';$('eye').textContent=s?'Hide':'Show';$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
 async function run(f){if(busy)return;busy=true;$('go').disabled=true;say('');try{if(await f())location.href='dashboard.html'}catch(e){say(e.message)}busy=false;$('go').disabled=false}
@@ -119,7 +121,7 @@ $('form').onsubmit=e=>{e.preventDefault();const m=$('em').value.trim(),p=$('pw')
   if(mode==='reset')return run(async()=>{const w=await Account.reset(token,p);to('login');good(w==='preview'?'Preview: nothing was changed.':'Your new password is saved. Log in with it now.');return false});
   run(async()=>{const a=await(log?Account.login(m,p):Account.signup(m,p));$('pw').value='';if(!a)good('Almost there. We’ve emailed you a link: open it to finish.');return !!a})};
 
-face(); Account.returned().then(()=>Account.get()).then(a=>{if(a&&mode!=='reset')return location.replace('dashboard.html');0}).catch(e=>say(e.message));
+face(); Account.returned().then(()=>Account.get()).then(a=>{if(a&&mode!=='reset')return location.replace('dashboard.html');0;}).catch(e=>say(e.message)).then(()=>{const t=$('said').textContent;face();say(t);if(!$('hb').hidden)Account.showHuman($('hb')).catch(()=>{})});
 </script>
 </body>
 </html>

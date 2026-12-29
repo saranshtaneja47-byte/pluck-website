@@ -14,11 +14,20 @@ const Account=(()=>{
   const HUMAN='0x4AAAAAAHIPpM65hGBlAjpB';
   let loading=null;
   const checker=()=>loading??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.onload=()=>ok(window.turnstile);s.onerror=()=>{loading=null;s.remove();no(Error('We couldn\u2019t load the check that you\u2019re human. Turn off any ad blocker for this page, or use Google.'))};document.head.append(s)});
-  async function human(){                                             // what to send along with an email form. Cloudflare only shows a box when it isn't sure
-    if(!HUMAN)return{}; const t=await checker(),box=document.createElement('div'),f=document.activeElement?.closest('form')||[...document.forms].filter(f=>f.offsetParent&&f.querySelector('[type=email],[type=password]')).pop(); let id;
+  const wide=box=>box.clientWidth<300?'compact':'flexible';
+  let seen=null;                                                     // the box that is always in view on the sign-up page: {t,id,token,ask,wait}
+  async function showHuman(box){                                     // the user wants people to SEE the check, so it is never hidden
+    if(!HUMAN||seen)return; const t=await checker(); if(seen)return; const me=seen={t,token:'',ask:false,bad:false,wait:null},end=(k,v)=>{const w=me.wait;me.wait=null;w&&w[k](v)};
+    const bad=()=>{me.bad=true;me.token='';end('no',Error('We couldn\u2019t check that you\u2019re human. Please try again, or use Google.'));return true};
+    me.id=t.render(box,{sitekey:HUMAN,appearance:'always',size:wide(box),theme:'light',callback:k=>{me.token=k;me.ask=me.bad=false;end('ok',k)},'before-interactive-callback':()=>{me.ask=true;end('no',Error('Please tick \u201cVerify you are human\u201d first.'))},'expired-callback':()=>{me.token=''},'error-callback':bad,'timeout-callback':bad,'unsupported-callback':bad})}
+  async function human(){                                             // what to send along with an email form. Each check can be used once, so the box starts again afterwards
+    if(!HUMAN)return{}; const pack=k=>({gotrue_meta_security:{captcha_token:k}});
+    if(seen){const s=seen; if(s.bad){s.bad=false;s.t.reset(s.id)} if(!s.token&&s.ask)throw Error('Please tick \u201cVerify you are human\u201d first.');
+      const k=s.token||await new Promise((ok,no)=>{s.wait={ok,no}}); s.token=''; setTimeout(()=>s.t.reset(s.id),1500); return pack(k)}
+    const t=await checker(),box=document.createElement('div'),f=document.activeElement?.closest('form')||[...document.forms].filter(f=>f.offsetParent&&f.querySelector('[type=email],[type=password]')).pop(); let id;
     box.style.margin='12px 0'; const b=f&&[...f.querySelectorAll('button:not([type=button])')].pop(); b?b.before(box):(f||document.body).append(box);
-    try{return{gotrue_meta_security:{captcha_token:await new Promise((ok,no)=>{const bad=()=>{no(Error('We couldn\u2019t check that you\u2019re human. Please try again, or use Google.'));return true};
-      id=t.render(box,{sitekey:HUMAN,appearance:'interaction-only',size:'flexible',theme:'light',retry:'never',callback:ok,'error-callback':bad,'timeout-callback':bad,'unsupported-callback':bad})})}}}
+    try{return pack(await new Promise((ok,no)=>{const bad=()=>{no(Error('We couldn\u2019t check that you\u2019re human. Please try again, or use Google.'));return true};
+      id=t.render(box,{sitekey:HUMAN,appearance:'always',size:wide(box),theme:'light',retry:'never',callback:ok,'error-callback':bad,'timeout-callback':bad,'unsupported-callback':bad})}))}
     finally{if(id!==undefined)t.remove(id);box.remove()}}
   const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
   let mode='';                                                       // live = backend is there, preview = this computer only, closed = online without a backend
@@ -68,7 +77,7 @@ const Account=(()=>{
     if(mode==='early')keep(await db('/auth/v1/token?grant_type=id_token',{provider:'google',id_token:h.get('id_token'),nonce:g.nonce})); else write(NOW,{email:t.email}); return true}
   return{
     async returned(){await get(); return mode==='preview'&&await fromFacebook()||(mode==='preview'||mode==='early')&&!!GOOGLE_ID&&returned()},
-    get, get mode(){return mode}, facebook:!!DB.url||!!FACEBOOK_ID&&(LOCAL||FACEBOOK_OPEN),   // false hides the Facebook button. With the database, it shows and says it isn't open yet
+    get, showHuman, get mode(){return mode}, facebook:!!DB.url||!!FACEBOOK_ID&&(LOCAL||FACEBOOK_OPEN),   // false hides the Facebook button. With the database, it shows and says it isn't open yet
     signup:(e,p)=>enter('/api/signup',e,p), login:(e,p)=>enter('/api/login',e,p),
     async forgot(email){await ready(); if(mode==='live')await call('/api/forgot',{email}); if(mode==='early')await db('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email,...await human()}); return mode},
     async reset(token,password){await ready(); if(mode==='live')await call('/api/reset',{token,password}); if(mode==='early')await db('/auth/v1/user',{password},{method:'PUT',as:token}); return mode},
