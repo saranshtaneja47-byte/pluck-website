@@ -8,13 +8,13 @@ const Account=(()=>{
   const GOOGLE_ID='1095456206445-5s0rfeuaaboa6djbroo1tjm5imv56hua.apps.googleusercontent.com',PAY_LINK='',FACEBOOK_ID='1888429685802448',FACEBOOK_OPEN=false;
   /* The sign-up database (Supabase). Both values are public by design: the key only lets a visitor sign up, log in and delete their own account.
      The secret (service) key must never be written here. Filled in = accounts are real; empty = pretend. The owner sees everyone who signed up at supabase.com, project pluck, Authentication, Users. */
-  const DB={url:'',key:''},WHO='pluck-login';
+  const DB={url:'https://czseniuknyzhkrqdfkdt.supabase.co',key:'sb_publishable_xQyfkmukNasv0BKxBpVJ4g_fPJn_o2L'},WHO='pluck-login';
   const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
   let mode='';                                                       // live = backend is there, preview = this computer only, closed = online without a backend
   async function call(p,body){
     let r; try{r=await fetch(p,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined)}catch{throw Error('We can\u2019t reach Pluck right now. Check your internet and try again.')}
     let d={}; try{d=await r.json()}catch{} if(!r.ok){const e=Error(d.error||'Something went wrong. Please try again.');e.code=r.status;throw e} return d}
-  const SAY={invalid_credentials:'That email and password don\u2019t match.',user_already_exists:'There\u2019s already an account with that email. Log in instead.',email_exists:'There\u2019s already an account with that email. Log in instead.',weak_password:'That password is too easy to guess. Please choose another.',email_not_confirmed:'Please open the link we emailed you first, then log in.',email_address_invalid:'We can\u2019t use that email address. Please check it.',same_password:'That\u2019s the password you already have.',over_email_send_rate_limit:'We\u2019ve sent too many emails just now. Please try again in an hour.',over_request_rate_limit:'Too many tries. Please wait a few minutes.'};
+  const SAY={invalid_credentials:'That email and password don\u2019t match.',user_already_exists:'There\u2019s already an account with that email. Log in instead.',email_exists:'There\u2019s already an account with that email. Log in instead.',weak_password:'That password is too easy to guess. Please choose another.',email_not_confirmed:'Please open the link we emailed you first, then log in.',email_address_invalid:'We can\u2019t use that email address. Please check it.',same_password:'That\u2019s the password you already have.',email_address_not_authorized:'Signing up with an email isn\u2019t ready yet. Please use Google for now.',over_email_send_rate_limit:'We\u2019ve sent too many emails just now. Please try again in an hour.',over_request_rate_limit:'Too many tries. Please wait a few minutes.'};
   async function db(p,body,o={}){
     let r; try{r=await fetch(DB.url+p,{method:o.method||'POST',headers:{'Content-Type':'application/json',apikey:DB.key,...(o.as?{Authorization:'Bearer '+o.as}:{})},body:body&&JSON.stringify(body)})}catch{throw Error('We can\u2019t reach Pluck right now. Check your internet and try again.')}
     let d={}; try{d=await r.json()}catch{} if(!r.ok){const e=Error(SAY[d.error_code||d.code]||'Something went wrong. Please try again.');e.code=r.status;throw e} return d}
@@ -25,8 +25,8 @@ const Account=(()=>{
   const early=n=>n&&{email:n.email,password:n.pw,plan:'free',find_left:3,add_left:1};
   const must=async()=>{const n=await signedIn(); if(!n)throw Error('Please log in again.'); return n};
   const preview=()=>{const n=read(NOW,null); return n&&{...n,plan:'free',find_left:3,add_left:1,...read(ALL,{})[n.email]}};
-  async function get(){if(!DB.url){mode='closed';return null} if(DB.url){mode='early';return early(await signedIn())} try{const a=await call('/api/account');mode='live';return a}catch(e){if(e.code===401){mode='live';return null} if(e.code!==404)throw e; mode=LOCAL?'preview':'closed';return mode==='preview'?preview():null}}
-  const ready=async()=>{if(!mode)await get(); if(mode==='closed')throw Error('Sign-up isn\u2019t open yet, so nothing was saved or sent. Please come back soon.')};
+  async function get(){if(DB.url){mode='early';return early(await signedIn())} try{const a=await call('/api/account');mode='live';return a}catch(e){if(e.code===401){mode='live';return null} if(e.code!==404)throw e; mode=LOCAL?'preview':'closed';return mode==='preview'?preview():null}}
+  const ready=async()=>{if(!mode)await get(); if(mode==='closed')throw Error('Sign-up isn\u2019t open yet. Please come back soon.')};
   async function enter(path,email,password){await ready(); if(mode==='live')return call(path,{email,password});
     if(mode==='early'){const d=await db(path==='/api/signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password}); if(!d.access_token)return null; keep(d); return get()} write(NOW,{email}); return preview()}
   /* Google's own "Choose an account" page, without a backend: Google sends the visitor back here with who they are, after the # (never sent to any server).
@@ -55,7 +55,7 @@ const Account=(()=>{
     if(mode==='early')keep(await db('/auth/v1/token?grant_type=id_token',{provider:'google',id_token:h.get('id_token'),nonce:g.nonce})); else write(NOW,{email:t.email}); return true}
   return{
     async returned(){await get(); return mode==='preview'&&await fromFacebook()||(mode==='preview'||mode==='early')&&!!GOOGLE_ID&&returned()},
-    get, get mode(){return mode}, facebook:true,   // false hides the Facebook button
+    get, get mode(){return mode}, facebook:!!DB.url||!!FACEBOOK_ID&&(LOCAL||FACEBOOK_OPEN),   // false hides the Facebook button. With the database, it shows and says it isn't open yet
     signup:(e,p)=>enter('/api/signup',e,p), login:(e,p)=>enter('/api/login',e,p),
     async forgot(email){await ready(); if(mode==='live')await call('/api/forgot',{email}); if(mode==='early')await db('/auth/v1/recover?redirect_to='+encodeURIComponent(back()),{email}); return mode},
     async reset(token,password){await ready(); if(mode==='live')await call('/api/reset',{token,password}); if(mode==='early')await db('/auth/v1/user',{password},{method:'PUT',as:token}); return mode},
@@ -63,7 +63,7 @@ const Account=(()=>{
     async remove(password){await ready(); if(mode==='live')await call('/api/delete',{password}); else if(mode==='early'){const n=await must(); if(n.pw)keep(await db('/auth/v1/token?grant_type=password',{email:n.email,password})); await db('/rest/v1/rpc/delete_me',{},{as:read(WHO,{}).at}); localStorage.removeItem(WHO)} else{const n=read(NOW,null),t=read(ALL,{}); if(n){delete t[n.email]; write(ALL,t)}} localStorage.removeItem(NOW)},
     async pay(method){await ready(); if(mode==='early')return ''; if(mode!=='live')return PAY_LINK; return (await call('/api/checkout',{plan:'monthly',method})).url},
     async billing(){return (await call('/api/billing',{ok:true})).url},
-    async social(who){await ready(); if(mode==='live'){location.href='/auth/'+who;return false} if(who==='google'&&GOOGLE_ID){await google();return false} if(who==='facebook'&&FACEBOOK_ID&&(LOCAL||FACEBOOK_OPEN)){facebook();return false} throw Error('Signing up with '+who[0].toUpperCase()+who.slice(1)+' isn\u2019t open yet. Please use Google or an email.')},
+    async social(who){await ready(); if(mode==='live'){location.href='/auth/'+who;return false} if(who==='google'&&GOOGLE_ID){await google();return false} if(who==='facebook'&&!DB.url&&FACEBOOK_ID&&(LOCAL||FACEBOOK_OPEN)){facebook();return false} throw Error('Signing up with '+who[0].toUpperCase()+who.slice(1)+' isn\u2019t open yet. Please use Google or an email.')},
     async logout(){if(mode==='live')await call('/api/logout',{ok:true}); const n=read(WHO,null); if(n)await db('/auth/v1/logout?scope=local',null,{as:n.at}).catch(()=>{}); localStorage.removeItem(WHO); localStorage.removeItem(NOW)},
     usedPreview(){if(mode!=='preview')return; const n=read(NOW,null),t=read(ALL,{}); if(!n)return; const a=preview(); t[n.email]={find_left:Math.max(0,a.find_left-1),add_left:a.add_left}; write(ALL,t)}
   };
