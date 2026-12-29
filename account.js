@@ -31,10 +31,12 @@ const Account=(()=>{
     if(mode==='early'){const d=await db(path==='/api/signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password}); if(!d.access_token)return null; keep(d); return get()} write(NOW,{email}); return preview()}
   /* Google's own "Choose an account" page, without a backend: Google sends the visitor back here with who they are, after the # (never sent to any server).
      It only fills in the email of the preview. A real account must be checked by the backend: /auth/google in FRONTEND.md. */
-  const back=()=>location.origin+location.pathname.replace(/[^/]*$/,'')+(/\.html$/.test(location.pathname)?'signup.html':'signup');
+  const back=()=>location.origin+location.pathname.replace(/[^/]*$/,'')+(LOCAL&&/\.html$/.test(location.pathname)?'signup.html':'signup');
+  /* The addresses on Google's list (Google Cloud, project Pluck, Clients, Web client 1). Anywhere else Google shows "Error 400: redirect_uri_mismatch", so we say it plainly instead. A new address must be added there first, then here. */
+  const GOOGLE_AT=['https://pluck-sounds.netlify.app/signup','https://deploy-preview-1--pluck-sounds.netlify.app/signup','http://localhost:8770/signup','http://localhost:8772/signup.html'];
   const rnd=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
   const mixed=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-  async function google(){const g={state:rnd(),nonce:rnd()}; sessionStorage.setItem('pluck-google',JSON.stringify(g));
+  async function google(){if(!GOOGLE_AT.includes(back()))throw Error('Google sign-up doesn\u2019t work at this address. Please use your email.'); const g={state:rnd(),nonce:rnd()}; sessionStorage.setItem('pluck-google',JSON.stringify(g));
     location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GOOGLE_ID,redirect_uri:back(),response_type:'id_token',scope:'openid email',prompt:'select_account',state:g.state,nonce:await mixed(g.nonce)})}
   /* The same with Facebook. It sends back a short-lived key, which is used once to ask Facebook for the email and is then forgotten. */
   function facebook(){const state='fb-'+rnd(); sessionStorage.setItem('pluck-facebook',state);
@@ -57,7 +59,7 @@ const Account=(()=>{
     async returned(){await get(); return mode==='preview'&&await fromFacebook()||(mode==='preview'||mode==='early')&&!!GOOGLE_ID&&returned()},
     get, get mode(){return mode}, facebook:!!DB.url||!!FACEBOOK_ID&&(LOCAL||FACEBOOK_OPEN),   // false hides the Facebook button. With the database, it shows and says it isn't open yet
     signup:(e,p)=>enter('/api/signup',e,p), login:(e,p)=>enter('/api/login',e,p),
-    async forgot(email){await ready(); if(mode==='live')await call('/api/forgot',{email}); if(mode==='early')await db('/auth/v1/recover?redirect_to='+encodeURIComponent(back()),{email}); return mode},
+    async forgot(email){await ready(); if(mode==='live')await call('/api/forgot',{email}); if(mode==='early')await db('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email}); return mode},
     async reset(token,password){await ready(); if(mode==='live')await call('/api/reset',{token,password}); if(mode==='early')await db('/auth/v1/user',{password},{method:'PUT',as:token}); return mode},
     async password(current,password){await ready(); if(mode==='live')await call('/api/password',{current,password}); if(mode==='early'){const n=await must(); keep(await db('/auth/v1/token?grant_type=password',{email:n.email,password:current})); await db('/auth/v1/user',{password},{method:'PUT',as:read(WHO,{}).at}); await db('/auth/v1/logout?scope=others',null,{as:read(WHO,{}).at}).catch(()=>{})} return mode},
     async remove(password){await ready(); if(mode==='live')await call('/api/delete',{password}); else if(mode==='early'){const n=await must(); if(n.pw)keep(await db('/auth/v1/token?grant_type=password',{email:n.email,password})); await db('/rest/v1/rpc/delete_me',{},{as:read(WHO,{}).at}); localStorage.removeItem(WHO)} else{const n=read(NOW,null),t=read(ALL,{}); if(n){delete t[n.email]; write(ALL,t)}} localStorage.removeItem(NOW)},

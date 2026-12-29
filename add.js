@@ -157,8 +157,8 @@ const AddSounds=(()=>{
   /* ---------- what the page uses ---------- */
   return{canWrite,
     async start(file,tell){tell('Opening your video',.01);const m=await open(file);if(m.len>MAX+1)throw say('That video is '+Math.floor(m.len/60)+':'+String(Math.floor(m.len%60)).padStart(2,'0')+' long. Please use one of up to 3 minutes.');
-      const [K,own]=await Promise.all([kit(),voice(m)]);tell('Watching for moments',.08);const seen=await watch(m,p=>tell('Watching for moments',.08+.82*p));tell('Choosing and placing sounds',.92);
-      const found=moments(seen),plan=choose(found,K);for(const p of plan)p.name=K.sounds[p.id].name;mix(own,plan,K);return{m,K,own,plan,found,len:m.len}},
+      const [K,own]=await Promise.all([kit(),voice(m)]);tell('Finding the moments',.08);const seen=await watch(m,p=>tell('Finding the moments',.08+.82*p));const paint=()=>new Promise(r=>setTimeout(r,120));tell('Choosing the sounds',.92);await paint();
+      const found=moments(seen),plan=choose(found,K);for(const p of plan)p.name=K.sounds[p.id].name;tell('Putting them in place',.97);await paint();mix(own,plan,K);return{m,K,own,plan,found,len:m.len}},
     remix(j,on){return mix(j.own,on,j.K)},
     async video(j,on){const s=await encode(mix(j.own,on,j.K));j.late=s.late;return write(j.m,s)},
     sounds(j,on){mix(j.own,on,j.K);return wav(on,j.own[0].length)}}
