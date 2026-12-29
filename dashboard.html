@@ -118,8 +118,8 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
       <div class="top"><h1>You’re in. Pluck opens soon.</h1><p class="lead">We’ll email you the day you can paste your first video. Your first 3 videos are on us.</p>
         <form class="paste" id="paste" novalidate hidden><input id="url" type="url" inputmode="url" aria-label="Video link" placeholder="Paste a YouTube or Instagram link" autocomplete="off"><button class="pill full" id="get">Get the sounds</button></form>
         <p class="msg" id="msg" role="status"></p></div>
-      <section class="sec"><div class="box"><div class="bar"><h2>Your videos</h2><input class="find" id="find" type="search" placeholder="Search" aria-label="Search your videos"></div><p class="lead" id="vn">This is an example, so you can try the folders. Nothing is saved when you leave the page.</p><div class="tabs" id="tabs" role="group" aria-label="Folders"></div><div class="fact" id="ft" hidden><button type="button" class="quiet" id="fr">Rename folder</button><button type="button" class="quiet" id="fx">Delete folder</button></div><p class="msg" id="lm" role="status"></p><div class="vhead" id="vhead" aria-hidden="true"><span>Video</span><span class="when">Added</span><span>Length</span><span>Sounds</span><span>Status</span><span></span></div><ul class="vids" id="vids"></ul>
-        <p class="none" id="none">Nothing here yet. Paste a link above and its sounds will show up here.</p></div></section>
+      <section class="sec"><div class="box"><div class="bar"><h2>Your videos</h2><input class="find" id="find" type="search" placeholder="Search" aria-label="Search your videos"></div><p class="lead" id="vn">Your videos and their sounds stay here until you remove them.</p><div class="tabs" id="tabs" role="group" aria-label="Folders"></div><div class="fact" id="ft" hidden><button type="button" class="quiet" id="fr">Rename folder</button><button type="button" class="quiet" id="fx">Delete folder</button></div><p class="msg" id="lm" role="status"></p><div class="vhead" id="vhead" aria-hidden="true"><span>Video</span><span class="when">Added</span><span>Length</span><span>Sounds</span><span>Status</span><span></span></div><ul class="vids" id="vids"></ul>
+        <p class="none" id="none">Nothing here yet. When Pluck opens, your videos and their sounds will be saved here.</p></div></section>
     </div>
     <div data-view="video" hidden>
       <div class="top"><a class="back" href="#videos">← All videos</a><h1 id="gh" tabindex="-1"></h1><p class="lead" id="gs"></p></div>
@@ -195,7 +195,7 @@ const DOTS='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r
 function list(){
   tabs();
   const q=$('find').value.trim().toLowerCase(),L=V.filter(v=>v.link.toLowerCase().includes(q)&&(!in_||v.folder===in_));
-  $('vids').textContent='';$('vids').hidden=$('vhead').hidden=!L.length;$('vn').hidden=$('find').hidden=!V.length;$('none').hidden=!!L.length;$('none').textContent=V.length?(q?'No video matches that search.':'This folder is empty. Use the \u201c\u2026\u201d menu next to a video to move it here.'):'Nothing here yet. Paste a link above and its sounds will show up here.';
+  $('vids').textContent='';$('vids').hidden=$('vhead').hidden=!L.length;$('vn').hidden=$('find').hidden=!V.length;$('none').hidden=!!L.length;$('none').textContent=V.length?(q?'No video matches that search.':'This folder is empty. Use the \u201c\u2026\u201d menu next to a video to move it here.'):'Nothing here yet. When Pluck opens, your videos and their sounds will be saved here.';
   for(const v of L){const li=el('li'),old=gone(v),can=v.state==='working'||v.state==='done'&&!old,[k,st]=v.state==='working'?['run','Working '+Math.round(v.p||3)+'%']:v.state==='failed'?['no','Didn\u2019t work']:old?['','No longer here']:['ok','Done'];
     const open=()=>{location.hash='#video-'+v.id},b=el('button','name',short(v.link)),s=el('span','st '+k),m=el('details','dots'),sm=el('summary'),d=el('div');b.type='button';b.title=v.link;b.disabled=!can;b.onclick=open;li.dataset.id=v.id;
     s.append(el('i'),el('span','',st));s.lastChild.style.color='inherit';sm.innerHTML=DOTS;sm.setAttribute('aria-label','Options for '+short(v.link));
@@ -273,7 +273,7 @@ function view(){const one=location.hash.startsWith('#video-')&&V.find(v=>'#video
 addEventListener('hashchange',view);
 (async()=>{try{A=await Account.get()}catch(e){document.body.textContent=e.message;document.body.classList.add('in');return}
   if(!A)return location.replace('signup.html?login');
-  0;V=[{id:'example',link:'https://example-video',at:Date.now(),end:Date.now(),state:'done',n:DONE.files.length,len:12,folder:''}];meter();list();view();document.body.classList.add('in');
+  0;V=[];meter();list();view();document.body.classList.add('in');
   sessionStorage.removeItem('pluck-link')})();
 </script>
 </body>
