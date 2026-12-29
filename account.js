@@ -11,7 +11,7 @@ const Account=(()=>{
   const DB={url:'https://czseniuknyzhkrqdfkdt.supabase.co',key:'sb_publishable_xQyfkmukNasv0BKxBpVJ4g_fPJn_o2L'},WHO='pluck-login';
   /* The "are you human" check (Cloudflare Turnstile). HUMAN is its public "site key"; empty = no check. Its secret key belongs only in Supabase: Authentication, Attack Protection.
      Order matters: publish the site key here FIRST, then switch the check on in Supabase. The other way round, nobody can sign up or log in with an email. Google sign-up doesn't use it. */
-  const HUMAN='';
+  const HUMAN='0x4AAAAAAHIPpM65hGBlAjpB';
   let loading=null;
   const checker=()=>loading??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.onload=()=>ok(window.turnstile);s.onerror=()=>{loading=null;s.remove();no(Error('We couldn\u2019t load the check that you\u2019re human. Turn off any ad blocker for this page, or use Google.'))};document.head.append(s)});
   async function human(){                                             // what to send along with an email form. Cloudflare only shows a box when it isn't sure
