@@ -26,7 +26,7 @@ const Account=(()=>{
   const must=async()=>{const n=await signedIn(); if(!n)throw Error('Please log in again.'); return n};
   const preview=()=>{const n=read(NOW,null); return n&&{...n,plan:'free',find_left:3,add_left:1,...read(ALL,{})[n.email]}};
   async function get(){if(DB.url){mode='early';return early(await signedIn())} try{const a=await call('/api/account');mode='live';return a}catch(e){if(e.code===401){mode='live';return null} if(e.code!==404)throw e; mode=LOCAL?'preview':'closed';return mode==='preview'?preview():null}}
-  const ready=async()=>{if(!mode)await get(); if(mode==='closed')throw Error('Sign-up isn\u2019t open yet. Please come back soon.')};
+  const ready=async()=>{if(!mode)await get(); if(mode==='closed')throw Error('Sign-up isn\u2019t available right now.')};
   async function enter(path,email,password){await ready(); if(mode==='live')return call(path,{email,password});
     if(mode==='early'){const d=await db(path==='/api/signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password}); if(!d.access_token)return null; keep(d); return get()} write(NOW,{email}); return preview()}
   /* Google's own "Choose an account" page, without a backend: Google sends the visitor back here with who they are, after the # (never sent to any server).

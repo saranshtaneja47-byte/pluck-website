@@ -107,7 +107,8 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
   <aside class="side">
     <a class="logo" href="./"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#15181D"/><path d="M14 27v10M23 20v24M41 20v24M50 27v10" stroke="#fff" stroke-width="6"/><path d="M32 10v44" stroke="#FF6A3D" stroke-width="6"/></svg>Pluck</a>
     <nav class="menu" aria-label="Dashboard">
-      <a href="#videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>Get sounds</a>
+      <a href="#videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>Home</a>
+      <a href="add.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add sounds</a>
       <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8"/></svg>Plan</a>
     </nav>
     <section class="left" id="left"></section>
@@ -115,11 +116,11 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
   </aside>
   <main class="main" id="content" tabindex="-1">
     <div data-view="videos">
-      <div class="top"><h1>You’re in. Pluck opens soon.</h1><p class="lead">We’ll email you the day you can paste your first video. Your first 3 videos are on us.</p>
+      <div class="top"><h1>Add sounds to your video</h1><p class="lead">Choose a finished video, check the sounds Pluck adds, and download it.</p><div class="acts"><a class="pill full" href="add.html">Choose a video</a></div>
         <form class="paste" id="paste" novalidate hidden><input id="url" type="url" inputmode="url" aria-label="Video link" placeholder="Paste a YouTube or Instagram link" autocomplete="off"><button class="pill full" id="get">Get the sounds</button></form>
         <p class="msg" id="msg" role="status"></p></div>
       <section class="sec"><div class="box"><div class="bar"><h2>Your videos</h2><input class="find" id="find" type="search" placeholder="Search" aria-label="Search your videos"></div><p class="lead" id="vn">Your videos and their sounds stay here until you remove them.</p><div class="tabs" id="tabs" role="group" aria-label="Folders"></div><div class="fact" id="ft" hidden><button type="button" class="quiet" id="fr">Rename folder</button><button type="button" class="quiet" id="fx">Delete folder</button></div><p class="msg" id="lm" role="status"></p><div class="vhead" id="vhead" aria-hidden="true"><span>Video</span><span class="when">Added</span><span>Length</span><span>Sounds</span><span>Status</span><span></span></div><ul class="vids" id="vids"></ul>
-        <p class="none" id="none">Nothing here yet. When Pluck opens, your videos and their sounds will be saved here.</p></div></section>
+        <p class="none" id="none">Nothing here yet. This list is for sounds taken out of a video link, which isn’t switched on online yet. Videos you add sounds to stay on your device.</p></div></section>
     </div>
     <div data-view="video" hidden>
       <div class="top"><a class="back" href="#videos">← All videos</a><h1 id="gh" tabindex="-1"></h1><p class="lead" id="gs"></p></div>
@@ -138,7 +139,7 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
       <div class="top"><h1>Your plan</h1><p class="msg" id="pm" role="status"></p></div>
       <section class="sec"><div class="price">
         <div><h2>Free</h2><p><b>$0</b></p><ul><li>Your first 3 videos, with every sound effect we find</li><li><b>No credit card needed</b></li></ul><span class="lead" id="cur"></span></div>
-        <div><h2>Pluck monthly</h2><p><b>$10</b> a month</p><ul><li>Get the sound effects out of other videos</li><li>Cancel any time</li></ul><span id="buy"><b>Opens after early access</b></span><button type="button" class="pill gold" id="bill" hidden>Change payment or cancel</button></div>
+        <div><h2>Pluck monthly</h2><p><b>$10</b> a month</p><ul><li>Get the sound effects out of other videos</li><li>Cancel any time</li></ul><span id="buy"><b>Not on sale yet</b></span><button type="button" class="pill gold" id="bill" hidden>Change payment or cancel</button></div>
       </div></section>
     </div>
     <div data-view="account" hidden>
@@ -195,7 +196,7 @@ const DOTS='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r
 function list(){
   tabs();
   const q=$('find').value.trim().toLowerCase(),L=V.filter(v=>v.link.toLowerCase().includes(q)&&(!in_||v.folder===in_));
-  $('vids').textContent='';$('vids').hidden=$('vhead').hidden=!L.length;$('vn').hidden=$('find').hidden=!V.length;$('none').hidden=!!L.length;$('none').textContent=V.length?(q?'No video matches that search.':'This folder is empty. Use the \u201c\u2026\u201d menu next to a video to move it here.'):'Nothing here yet. When Pluck opens, your videos and their sounds will be saved here.';
+  $('vids').textContent='';$('vids').hidden=$('vhead').hidden=!L.length;$('vn').hidden=$('find').hidden=!V.length;$('none').hidden=!!L.length;$('none').textContent=V.length?(q?'No video matches that search.':'This folder is empty. Use the \u201c\u2026\u201d menu next to a video to move it here.'):'Nothing here yet. This list is for sounds taken out of a video link, which isn’t switched on online yet. Videos you add sounds to stay on your device.';
   for(const v of L){const li=el('li'),old=gone(v),can=v.state==='working'||v.state==='done'&&!old,[k,st]=v.state==='working'?['run','Working '+Math.round(v.p||3)+'%']:v.state==='failed'?['no','Didn\u2019t work']:old?['','No longer here']:['ok','Done'];
     const open=()=>{location.hash='#video-'+v.id},b=el('button','name',short(v.link)),s=el('span','st '+k),m=el('details','dots'),sm=el('summary'),d=el('div');b.type='button';b.title=v.link;b.disabled=!can;b.onclick=open;li.dataset.id=v.id;
     s.append(el('i'),el('span','',st));s.lastChild.style.color='inherit';sm.innerHTML=DOTS;sm.setAttribute('aria-label','Options for '+short(v.link));

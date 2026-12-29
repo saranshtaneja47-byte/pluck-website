@@ -1,0 +1,126 @@
+{
+ "groups": {
+  "cut": [
+   "whoosh-medium-medium",
+   "swish-medium",
+   "whoosh-fast-soft",
+   "reverse-whoosh-short-soft",
+   "whoosh-fast-medium",
+   "zip-out-medium"
+  ],
+  "slide": [
+   "whoosh-slow-soft",
+   "swipe-slow-soft",
+   "whoosh-medium-soft"
+  ],
+  "STRONG": [
+   "shimmer-short-bright",
+   "digital-blip-clear",
+   "shimmer-short-sparkle",
+   "tone-ding-mid"
+  ],
+  "LIGHT": [
+   "pop-medium-in",
+   "pop-small-bubble",
+   "digital-blip-subtle",
+   "pop-medium-bubble"
+  ],
+  "RISER": "riser-1s-soft"
+ },
+ "gap": {
+  "cut": 3.0,
+  "slide": 5.0
+ },
+ "sounds": {
+  "digital-blip-clear": {
+   "name": "Blip",
+   "at": 0.011,
+   "under": -2
+  },
+  "digital-blip-subtle": {
+   "name": "Blip",
+   "at": 0.011,
+   "under": -2
+  },
+  "pop-medium-bubble": {
+   "name": "Pop",
+   "at": 0.011,
+   "under": -2
+  },
+  "pop-medium-in": {
+   "name": "Pop",
+   "at": 0.011,
+   "under": -2
+  },
+  "pop-small-bubble": {
+   "name": "Pop",
+   "at": 0.01,
+   "under": -2
+  },
+  "reverse-whoosh-short-soft": {
+   "name": "Reverse whoosh",
+   "at": 0.336,
+   "under": -3
+  },
+  "riser-1s-soft": {
+   "name": "Riser",
+   "at": 0.982,
+   "under": -3
+  },
+  "shimmer-short-bright": {
+   "name": "Sparkle",
+   "at": 0.013,
+   "under": -3
+  },
+  "shimmer-short-sparkle": {
+   "name": "Sparkle",
+   "at": 0.012,
+   "under": -3
+  },
+  "swipe-slow-soft": {
+   "name": "Swipe",
+   "at": 0,
+   "under": -1
+  },
+  "swish-medium": {
+   "name": "Swish",
+   "at": 0.076,
+   "under": -3
+  },
+  "tone-ding-mid": {
+   "name": "Ding",
+   "at": 0,
+   "under": -3
+  },
+  "whoosh-fast-medium": {
+   "name": "Whoosh",
+   "at": 0.096,
+   "under": -3
+  },
+  "whoosh-fast-soft": {
+   "name": "Whoosh",
+   "at": 0.099,
+   "under": -2
+  },
+  "whoosh-medium-medium": {
+   "name": "Whoosh",
+   "at": 0.209,
+   "under": -3
+  },
+  "whoosh-medium-soft": {
+   "name": "Whoosh",
+   "at": 0.229,
+   "under": -2
+  },
+  "whoosh-slow-soft": {
+   "name": "Whoosh",
+   "at": 0.452,
+   "under": -2
+  },
+  "zip-out-medium": {
+   "name": "Zip",
+   "at": 0.023,
+   "under": -3
+  }
+ }
+}
