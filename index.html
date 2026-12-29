@@ -99,9 +99,11 @@ details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px s
 .test p{font-size:19px;line-height:1.6;max-width:33em}
 .test .pill{background:var(--gold);color:var(--ink)}
 .test .pill:hover{background:#fff}
-footer{background:var(--ink);color:#d9c3cb;padding:26px var(--pad) 40px;font-size:15px;line-height:1.6;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{color:inherit}
+footer{background:var(--ink);color:#d9c3cb;padding:52px var(--pad) 40px;font-size:15px;line-height:1.6;display:grid;grid-template-columns:repeat(4,1fr);gap:32px 24px}
+footer h2{font:700 15px/1.6 "Manrope",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--paper);margin:0 0 6px}footer a{display:block;width:fit-content;padding:5px 0;color:inherit;text-decoration:none}footer a:hover{text-decoration:underline}footer p{grid-column:1/-1;margin-top:12px}
+.nav .links{margin:0 auto}.login{font-weight:600;text-decoration:none;padding:12px 6px}.login:hover{text-decoration:underline}.links .inmenu{display:none}
 @media (max-width:820px){
+ .nav .links{margin:0}footer{grid-template-columns:1fr 1fr}footer a{padding:9px 0}.login{display:none}.links .inmenu{display:block}
  .nav{padding:14px var(--pad);gap:10px}.nav .logo{margin-right:auto}#menu{display:block}.links{display:none}
  .open .links{display:grid;gap:0;position:absolute;left:0;right:0;top:100%;padding:0 var(--pad) 14px;background:var(--paper);box-shadow:0 18px 24px -18px rgba(43,20,36,.5)}.nav.open{background:var(--paper)}.links a{padding:14px 0;border-top:1px solid var(--line);font-size:18px}
  .hero{top:auto;bottom:4vh;width:auto;right:var(--pad);transform:none}
@@ -120,7 +122,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .skip{position:fixed;left:12px;top:-90px;z-index:60;padding:14px 20px;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:700}.skip:focus{top:12px}main:focus{outline:0}.nojs{padding:16px var(--pad);background:var(--gold);color:var(--ink);font-size:16px;font-weight:600}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pluck-sounds.netlify.app/#pluck","name":"Pluck","url":"https://pluck-sounds.netlify.app/","logo":"https://pluck-sounds.netlify.app/icon.png"},{"@type":"WebSite","name":"Pluck","url":"https://pluck-sounds.netlify.app/","inLanguage":"en","publisher":{"@id":"https://pluck-sounds.netlify.app/#pluck"}},{"@type":"WebApplication","name":"Pluck","url":"https://pluck-sounds.netlify.app/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Needs JavaScript","description":"Gets the sound effects out of a video as separate audio files, without the voice or the music.","image":"https://pluck-sounds.netlify.app/share.png","publisher":{"@id":"https://pluck-sounds.netlify.app/#pluck"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pluck-sounds.netlify.app/#pluck","name":"Pluck","url":"https://pluck-sounds.netlify.app/","logo":"https://pluck-sounds.netlify.app/icon.png","email":"hello.from.pluck@gmail.com"},{"@type":"WebSite","name":"Pluck","url":"https://pluck-sounds.netlify.app/","inLanguage":"en","publisher":{"@id":"https://pluck-sounds.netlify.app/#pluck"}},{"@type":"WebApplication","name":"Pluck","url":"https://pluck-sounds.netlify.app/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Needs JavaScript","description":"Gets the sound effects out of a video as separate audio files, without the voice or the music.","image":"https://pluck-sounds.netlify.app/share.png","publisher":{"@id":"https://pluck-sounds.netlify.app/#pluck"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -128,7 +130,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{color:inherit}
 <header class="nav" id="nav">
   <a class="logo" href="#top">Pluck</a>
   <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
-  <nav class="links" id="links" aria-label="Main"><a href="#rules">Our rules</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+  <nav class="links" id="links" aria-label="Main"><a href="#rules">Our rules</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a><a class="inmenu" id="login2" href="signup.html?login">Log in</a></nav>
+  <a class="login" id="login" href="signup.html?login">Log in</a>
   <a class="pill line" id="join" href="signup.html">Sign up</a>
 </header>
 
@@ -206,7 +209,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{color:inherit}
   </div>
 </section>
 </main>
-<footer><nav aria-label="Small print"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="report.html">Report a problem</a></nav><span>Use videos you made or have permission to use. Sounds may belong to their makers.</span><span>© 2026 Pluck</span></footer>
+<footer>
+  <div><h2>Pluck</h2><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  <div><h2>Product</h2><a href="#rules">Our rules</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></div>
+  <div><h2>Account</h2><a href="signup.html">Sign up</a><a id="login3" href="signup.html?login">Log in</a></div>
+  <div><h2>Small print</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="report.html">Report a problem</a></div>
+  <p>Use videos you made or have permission to use. Sounds may belong to their makers.<br>© 2026 Pluck</p>
+</footer>
 <canvas id="splash" aria-hidden="true"></canvas>
 
 <script src="account.js"></script>
@@ -238,7 +247,7 @@ $('paste').onsubmit=async e=>{
   $('msg').textContent='One moment\u2026'; sessionStorage.removeItem('pluck-next'); sessionStorage.setItem('pluck-link',v);              // the dashboard picks the link up and starts
   try{location.href=await Account.get()?'dashboard.html':'signup.html'}catch(x){$('msg').textContent=x.message}
 };
-Account.get().then(a=>{if(a){$('join').textContent='Dashboard';$('join').href='dashboard.html';$('start').textContent='Open your dashboard';$('start').href=$('free').href='dashboard.html';$('free').textContent='Open your dashboard'}}).catch(()=>{});
+Account.get().then(a=>{if(a){for(const i of['login','login2','login3'])$(i).remove();$('join').textContent='Dashboard';$('join').href='dashboard.html';$('start').textContent='Open your dashboard';$('start').href=$('free').href='dashboard.html';$('free').textContent='Open your dashboard'}}).catch(()=>{});
 addEventListener('pageshow',()=>{$('msg').textContent=''});
 /* the menu on phones */
 const menu=on=>{$('nav').classList.toggle('open',on);$('menu').setAttribute('aria-expanded',on);$('menu').textContent=on?'Close':'Menu'};

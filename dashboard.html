@@ -148,7 +148,7 @@ h1{font-size:clamp(38px,4.6vw,68px);line-height:1.05}
 <script src="account.js"></script>
 <script>
 const $=id=>document.getElementById(id); let A,V=[],busy=false,au,ac,job='',shown='',link=''; const bad=new Set(),WRONG=$('gfw').textContent;
-const STEPS={'Waiting for its turn':3,'Getting the video':10,'Listening to the video':20,'Looking for sound effects':30,'Cutting and cleaning each sound':84,'Listening for famous voices':88,'Looking for sounds that come back':92,'Looking for quiet clicks and risers':94,'Collecting everything else that might be an effect':97};
+const STEPS={'Waiting for its turn':3,'Getting the video':10,'Listening to the video':14,'Taking out music and speech':20,'Looking for sound effects':34,'Cutting and cleaning each sound':84,'Listening for famous voices':88,'Looking for sounds that come back':92,'Looking for quiet clicks and risers':94,'Collecting everything else that might be an effect':97};
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),short=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,m=>/[?&]v=/.test(m)?'?v='+m.match(/[?&]v=([^&#]*)/)[1]:'').replace(/\/$/,''),wait=s=>new Promise(r=>setTimeout(r,s));
 const STAGE=Object.keys(STEPS).slice(1,5),DONE={state:'done',files:[{'name': 'Riser', 'file': 'Riser.mp3', 'times': [2]}, {'name': 'Bass drop', 'file': 'Bass drop.mp3', 'times': [4]}, {'name': 'Shutter', 'file': 'Shutter.mp3', 'times': [5]}]};let asked=0;
 /* this public copy has no sound tool: it walks through the steps and then shows three example sounds */
