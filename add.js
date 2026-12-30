@@ -9,7 +9,7 @@ const AddSounds=(()=>{
   const kid=(d,b,...n)=>{for(const x of n){b=b&&boxes(d,b.p,b.e).find(k=>k.t===x)}return b};
   async function open(file){
     let at=0,moov=null,frag=false,open_=false; while(at+8<=file.size){const d=new DataView(await file.slice(at,at+16).arrayBuffer());let s=u32(d,0);const t=cc(d,4);if(!at&&!['ftyp','moov','mdat','wide','free','skip'].includes(t))throw say('Please use an MP4 or MOV video.');if(s===1)s=Number(d.getBigUint64(8));else if(s===0){s=file.size-at;open_=true}if(s<8)break;if(t==='moov')moov={at,s};if(t==='moof')frag=true;at+=s}
-    if(!moov||frag||open_||at>file.size)throw say('This video is saved in a way Pluck can\u2019t open. Export it again as an MP4, then try once more.');
+    if(!moov||frag||open_||at>file.size)throw say('This video is saved in a way GlitchSFX can\u2019t open. Export it again as an MP4, then try once more.');
     const buf=await file.slice(moov.at,moov.at+moov.s).arrayBuffer(),d=new DataView(buf),root=boxes(d,0,buf.byteLength)[0],mv=kid(d,root,'mvhd'),ts=u32(d,mv.p+(d.getUint8(mv.p)?20:12));
     const T=boxes(d,root.p,root.e).filter(b=>b.t==='trak').map(b=>track(d,b,ts)),v=T.find(t=>t.kind==='vide'&&t.size.length),a=T.filter(t=>t.kind==='soun');
     if(!v)throw say('We couldn\u2019t find a picture in that file. Please choose a video.');

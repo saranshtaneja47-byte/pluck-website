@@ -3,6 +3,6 @@
   const set=on=>{h.classList.toggle('open',on);b.setAttribute('aria-expanded',on);b.textContent=on?'Close':'Menu'},open=()=>h.classList.contains('open');
   b.onclick=()=>set(!open());h.querySelector('nav').onclick=()=>set(false);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&open()){set(false);b.focus()}});addEventListener('click',e=>{if(!h.contains(e.target))set(false)});
-  let on=false;try{on=!!localStorage.getItem('pluck-login')}catch{}
+  let on=false;try{on=!!localStorage.getItem('glitchsfx-login')}catch{}
   if(on){h.querySelectorAll('.in,.inmenu').forEach(a=>a.remove());const u=h.querySelector('.up');u.textContent='Dashboard';u.href=u.getAttribute('href').replace('signup','dashboard')}
 })();

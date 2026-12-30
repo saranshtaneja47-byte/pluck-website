@@ -1,4 +1,4 @@
-/* What moves on every page. Short and quiet: nothing bounces, nothing loops unless Pluck is really working.
+/* What moves on every page. Short and quiet: nothing bounces, nothing loops unless GlitchSFX is really working.
    All movement sits in the "no-preference" block, so people who ask their device for less motion get none. */
 header.site #menu{display:none}header.site .up{white-space:nowrap}
 @media (max-width:760px){header.site{gap:8px}header.site .logo{margin-right:auto}header.site .in{display:none}header.site .inmenu{display:none}

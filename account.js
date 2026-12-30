@@ -1,14 +1,16 @@
 /* Everything the pages know about accounts goes through here. What the backend must provide is written in FRONTEND.md.
    Until those addresses exist, the pages run as a PREVIEW, on this computer only: no account is made, the password is never stored or sent on. */
 const Account=(()=>{
-  const LOCAL=['127.0.0.1','localhost'].includes(location.hostname),NOW='pluck-preview',ALL='pluck-preview-trials';
+  /* the site was called Pluck until 31 December 2026: keep what this browser remembers under the new name */
+  try{for(const k of Object.keys(localStorage))if(k.startsWith('pluck-')){const n='glitchsfx-'+k.slice(6);if(localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}catch{}
+  const LOCAL=['127.0.0.1','localhost'].includes(location.hostname),NOW='glitchsfx-preview',ALL='glitchsfx-preview-trials';
   /* Public values that switch on the real pages while there is no backend yet. None is a secret. Never put a secret key here.
      GOOGLE_ID: the "Client ID" of the website at console.cloud.google.com.   PAY_LINK: a Payment Link made at the payment company.
-     FACEBOOK_ID: the "App ID" at developers.facebook.com.   FACEBOOK_OPEN: make it true only after Facebook has approved Pluck; until then the button is hidden online, because strangers would get an error page. */
+     FACEBOOK_ID: the "App ID" at developers.facebook.com.   FACEBOOK_OPEN: make it true only after Facebook has approved GlitchSFX; until then the button is hidden online, because strangers would get an error page. */
   const GOOGLE_ID='1095456206445-5s0rfeuaaboa6djbroo1tjm5imv56hua.apps.googleusercontent.com',PAY_LINK='',FACEBOOK_ID='1888429685802448',FACEBOOK_OPEN=false;
   /* The sign-up database (Supabase). Both values are public by design: the key only lets a visitor sign up, log in and delete their own account.
      The secret (service) key must never be written here. Filled in = accounts are real; empty = pretend. The owner sees everyone who signed up at supabase.com, project pluck, Authentication, Users. */
-  const DB={url:'https://czseniuknyzhkrqdfkdt.supabase.co',key:'sb_publishable_xQyfkmukNasv0BKxBpVJ4g_fPJn_o2L'},WHO='pluck-login',WAIT='pluck-confirm';
+  const DB={url:'https://czseniuknyzhkrqdfkdt.supabase.co',key:'sb_publishable_xQyfkmukNasv0BKxBpVJ4g_fPJn_o2L'},WHO='glitchsfx-login',WAIT='glitchsfx-confirm';
   /* The "are you human" check (Cloudflare Turnstile). HUMAN is its public "site key"; empty = no check. Its secret key belongs only in Supabase: Authentication, Attack Protection.
      Order matters: publish the site key here FIRST, then switch the check on in Supabase. The other way round, nobody can sign up or log in with an email. Google sign-up doesn't use it. */
   const HUMAN='0x4AAAAAAHIPpM65hGBlAjpB';
@@ -32,11 +34,11 @@ const Account=(()=>{
   const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
   let mode='';                                                       // live = backend is there, preview = this computer only, closed = online without a backend
   async function call(p,body){
-    let r; try{r=await fetch(p,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined)}catch{throw Error('We can\u2019t reach Pluck right now. Check your internet and try again.')}
+    let r; try{r=await fetch(p,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined)}catch{throw Error('We can\u2019t reach GlitchSFX right now. Check your internet and try again.')}
     let d={}; try{d=await r.json()}catch{} if(!r.ok){const e=Error(d.error||'Something went wrong. Please try again.');e.code=r.status;throw e} return d}
   const SAY={captcha_failed:'We couldn\u2019t check that you\u2019re human. Please try again.',invalid_credentials:'That email and password don\u2019t match.',user_already_exists:'There\u2019s already an account with that email. Log in instead.',email_exists:'There\u2019s already an account with that email. Log in instead.',weak_password:'That password is too easy to guess. Please choose another.',email_not_confirmed:'Please open the link we emailed you first, then log in.',email_address_invalid:'We can\u2019t use that email address. Please check it.',same_password:'That\u2019s the password you already have.',email_address_not_authorized:'Signing up with an email isn\u2019t ready yet. Please use Google for now.',over_email_send_rate_limit:'We\u2019ve sent too many emails just now. Please try again in an hour.',over_request_rate_limit:'Too many tries. Please wait a few minutes.'};
   async function db(p,body,o={}){
-    let r; try{r=await fetch(DB.url+p,{method:o.method||'POST',headers:{'Content-Type':'application/json',apikey:DB.key,...(o.as?{Authorization:'Bearer '+o.as}:{})},body:body&&JSON.stringify(body)})}catch{throw Error('We can\u2019t reach Pluck right now. Check your internet and try again.')}
+    let r; try{r=await fetch(DB.url+p,{method:o.method||'POST',headers:{'Content-Type':'application/json',apikey:DB.key,...(o.as?{Authorization:'Bearer '+o.as}:{})},body:body&&JSON.stringify(body)})}catch{throw Error('We can\u2019t reach GlitchSFX right now. Check your internet and try again.')}
     let d={}; try{d=await r.json()}catch{} if(!r.ok){const e=Error(SAY[d.error_code||d.code]||'Something went wrong. Please try again.');e.code=r.status;throw e} return d}
   const keep=d=>{write(WHO,{at:d.access_token,rt:d.refresh_token,end:Date.now()+((d.expires_in||3600)-60)*1000,email:d.user.email,pw:(d.user.app_metadata?.providers||[]).includes('email')});return d};
   async function signedIn(){                                         // the visitor's login, renewed when it is an hour old; null = not logged in
@@ -52,18 +54,18 @@ const Account=(()=>{
   /* Google's own "Choose an account" page, without a backend: Google sends the visitor back here with who they are, after the # (never sent to any server).
      It only fills in the email of the preview. A real account must be checked by the backend: /auth/google in FRONTEND.md. */
   const back=()=>location.origin+location.pathname.replace(/[^/]*$/,'')+(LOCAL&&/\.html$/.test(location.pathname)?'signup.html':'signup');
-  /* The addresses on Google's list (Google Cloud, project Pluck, Clients, Web client 1). Anywhere else Google shows "Error 400: redirect_uri_mismatch", so we say it plainly instead. A new address must be added there first, then here. */
-  const GOOGLE_AT=['https://pluck-sounds.netlify.app/signup','https://deploy-preview-1--pluck-sounds.netlify.app/signup','http://localhost:8770/signup','http://localhost:8772/signup.html'];
+  /* The addresses on Google's list (Google Cloud, project GlitchSFX, Clients, Web client 1). Anywhere else Google shows "Error 400: redirect_uri_mismatch", so we say it plainly instead. A new address must be added there first, then here. */
+  const GOOGLE_AT=['https://glitchsfx.netlify.app/signup','https://deploy-preview-1--glitchsfx.netlify.app/signup','http://localhost:8770/signup','http://localhost:8772/signup.html'];
   const rnd=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
   const mixed=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-  async function google(){if(!GOOGLE_AT.includes(back()))throw Error('Google sign-up doesn\u2019t work at this address. Please use your email.'); const g={state:rnd(),nonce:rnd()}; sessionStorage.setItem('pluck-google',JSON.stringify(g));
+  async function google(){if(!GOOGLE_AT.includes(back()))throw Error('Google sign-up doesn\u2019t work at this address. Please use your email.'); const g={state:rnd(),nonce:rnd()}; sessionStorage.setItem('glitchsfx-google',JSON.stringify(g));
     location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:GOOGLE_ID,redirect_uri:back(),response_type:'id_token',scope:'openid email',prompt:'select_account',state:g.state,nonce:await mixed(g.nonce)})}
   /* The same with Facebook. It sends back a short-lived key, which is used once to ask Facebook for the email and is then forgotten. */
-  function facebook(){const state='fb-'+rnd(); sessionStorage.setItem('pluck-facebook',state);
+  function facebook(){const state='fb-'+rnd(); sessionStorage.setItem('glitchsfx-facebook',state);
     location.href='https://www.facebook.com/v27.0/dialog/oauth?'+new URLSearchParams({client_id:FACEBOOK_ID,redirect_uri:back(),response_type:'token',scope:'email',auth_type:'rerequest',state})}
   async function fromFacebook(){                                     // true = Facebook just sent this visitor back
     const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search),v=k=>h.get(k)||q.get(k)||''; if(!v('state').startsWith('fb-')||!(v('access_token')||v('error')||v('error_code')))return false;
-    history.replaceState(null,'',location.pathname); const state=sessionStorage.getItem('pluck-facebook'),no=Error('Facebook couldn\u2019t sign you in. Please use Google or your email.'); sessionStorage.removeItem('pluck-facebook');
+    history.replaceState(null,'',location.pathname); const state=sessionStorage.getItem('glitchsfx-facebook'),no=Error('Facebook couldn\u2019t sign you in. Please use Google or your email.'); sessionStorage.removeItem('glitchsfx-facebook');
     if(v('error')==='access_denied')throw Error('You closed the Facebook page. Try again, or use your email.'); if(!v('access_token')||v('state')!==state)throw no;
     let d={}; try{d=await(await fetch('https://graph.facebook.com/v27.0/me?'+new URLSearchParams({fields:'email',access_token:v('access_token')}),{referrerPolicy:'no-referrer'})).json()}catch{throw no} if(d.error||!d.id)throw no;
     if(!d.email)throw Error('Facebook didn\u2019t share an email address. Please use Google or type your email.');
@@ -78,7 +80,7 @@ const Account=(()=>{
     if(!mine)return 'confirmed'; keep({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600,user}); return true}
   async function returned(){                                               // true = Google just sent this visitor back
     const h=new URLSearchParams(location.hash.slice(1)); if(!h.has('state')||!(h.has('id_token')||h.has('error')))return false;
-    history.replaceState(null,'',location.pathname); let g=null; try{g=JSON.parse(sessionStorage.getItem('pluck-google'))}catch{} sessionStorage.removeItem('pluck-google');
+    history.replaceState(null,'',location.pathname); let g=null; try{g=JSON.parse(sessionStorage.getItem('glitchsfx-google'))}catch{} sessionStorage.removeItem('glitchsfx-google');
     if(h.has('error'))throw Error(h.get('error')==='access_denied'?'You closed the Google page. Try again, or use your email.':'Google couldn\u2019t sign you in. Please use your email.');
     let t={}; try{t=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.get('id_token').split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch{}
     if(!g||h.get('state')!==g.state||t.nonce!==await mixed(g.nonce)||t.aud!==GOOGLE_ID||!/^(https:\/\/)?accounts\.google\.com$/.test(t.iss)||t.exp*1000<Date.now()||!t.email)throw Error('Google couldn\u2019t sign you in. Please try again.');

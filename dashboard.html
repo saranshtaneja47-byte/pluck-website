@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your sounds | Pluck</title>
+<title>Your sounds | GlitchSFX</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="robots" content="noindex">
@@ -45,7 +45,7 @@ h1{font-size:clamp(25px,2.2vw,31px);line-height:1.2;font-weight:800;letter-spaci
 .sec h2{font-size:clamp(23px,2vw,28px);line-height:1.25}
 .lead{font-size:17px;line-height:1.6;max-width:38em;margin-top:8px}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-bottom:6px}.box{box-shadow:0 1px 2px rgba(21,24,29,.05);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.2vw,30px)}.box+.box{margin-top:20px}
-/* while Pluck works: the scan moves along the track, and the steps tick off below it */
+/* while GlitchSFX works: the scan moves along the track, and the steps tick off below it */
 .scan{display:flex;align-items:center;gap:3px;height:150px;margin-top:22px;overflow:hidden}.scan i{flex:1;min-width:1px;height:var(--h);background:#CBD1D8;transition:background .4s}.scan i.on{background:var(--go)}.scan i.now{background:var(--ink)}
 .at{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.pct{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.pct{font-size:30px;letter-spacing:-.02em}.at p{font-size:19px;font-weight:700}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 18px}.steps li{border-top:2px solid #CBD1D8;padding-top:10px;font-size:15px;color:var(--soft)}.steps .now{border-color:var(--ink);color:var(--ink);font-weight:600}.steps .ok{border-color:var(--go);color:var(--ink)}.note{font-size:15px;color:var(--soft)}
@@ -102,10 +102,10 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
 <link rel="stylesheet" href="ui.css"><style>[data-netlify-deploy-id],iframe[src*="netlify"]{display:none!important}</style></head>
 <body>
 <a class="skip" href="#content" id="skip">Skip to content</a>
-<noscript><style>body{visibility:visible}.app{display:none}</style><p class="nojs">Pluck needs JavaScript, and it’s turned off in this browser. Turn it on in your browser settings, then reload this page.</p></noscript>
+<noscript><style>body{visibility:visible}.app{display:none}</style><p class="nojs">GlitchSFX needs JavaScript, and it’s turned off in this browser. Turn it on in your browser settings, then reload this page.</p></noscript>
 <div class="app">
   <aside class="side">
-    <a class="logo" href="./"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#15181D"/><path d="M14 27v10M23 20v24M41 20v24M50 27v10" stroke="#fff" stroke-width="6"/><path d="M32 10v44" stroke="#FF6A3D" stroke-width="6"/></svg>Pluck</a>
+    <a class="logo" href="./"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#15181D"/><path d="M14 27v10M23 20v24M41 20v24M50 27v10" stroke="#fff" stroke-width="6"/><path d="M32 10v44" stroke="#FF6A3D" stroke-width="6"/></svg>GlitchSFX</a>
     <nav class="menu" aria-label="Dashboard">
       <a href="#videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>Get sounds</a>
       <a href="add.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add sounds</a>
@@ -130,7 +130,7 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
         <div class="box" id="gl"><ul class="files" id="sure"></ul>
           <div class="maybe" id="gm" hidden><h3>Maybe: you decide</h3><p class="lead">These are likely sound effects, but we aren’t fully sure. Play them and keep the ones you want.</p><ul class="files" id="may"></ul></div>
           <div class="acts"><a class="pill full" id="gz" download>Download all</a></div></div>
-        <div class="box more" id="up" hidden><div><h2 id="uh"></h2><p class="lead">Pluck monthly is $10 a month. Cancel any time.</p></div><a class="pill gold" href="#plan">See the monthly plan</a></div>
+        <div class="box more" id="up" hidden><div><h2 id="uh"></h2><p class="lead">GlitchSFX monthly is $10 a month. Cancel any time.</p></div><a class="pill gold" href="#plan">See the monthly plan</a></div>
         <form class="tell box" id="gf" novalidate><h3>Did we get it right?</h3><p id="gfw">Press “Wrong” next to any sound that isn’t a real effect, or has voice or music in it.</p>
           <label for="gfm">Did we miss one? Say what it is and when it plays.</label><textarea id="gfm" rows="2" maxlength="500"></textarea>
           <label class="tick"><input type="checkbox" id="gfl"> Send the video link too, so we can check it</label><button class="pill line">Send feedback</button><p class="msg" id="gfs" role="status"></p></form>
@@ -140,7 +140,7 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
       <div class="top"><h1>Your plan</h1><p class="msg" id="pm" role="status"></p></div>
       <section class="sec"><div class="price">
         <div><h2>Free</h2><p><b>$0</b></p><ul><li>Your first 3 videos, with every sound effect we find</li><li><b>No credit card needed</b></li></ul><span class="lead" id="cur"></span></div>
-        <div><h2>Pluck monthly</h2><p><b>$10</b> a month</p><ul><li>Get the sound effects out of other videos</li><li>Cancel any time</li></ul><span id="buy"><b>Not on sale yet</b></span><button type="button" class="pill gold" id="bill" hidden>Change payment or cancel</button></div>
+        <div><h2>GlitchSFX monthly</h2><p><b>$10</b> a month</p><ul><li>Get the sound effects out of other videos</li><li>Cancel any time</li></ul><span id="buy"><b>Not on sale yet</b></span><button type="button" class="pill gold" id="bill" hidden>Change payment or cancel</button></div>
       </div></section>
     </div>
     <div data-view="account" hidden>
@@ -150,7 +150,7 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
           <label for="k1">Password you use now</label><input id="k1" type="password" autocomplete="current-password" maxlength="200">
           <label for="k2">New password, at least 8 characters</label><input id="k2" type="password" autocomplete="new-password" maxlength="200">
           <button class="pill full" id="kb">Change password</button></form>
-        <p class="lead" id="kn" hidden>You sign in with Google or Facebook, so there’s no Pluck password to change.</p><p class="msg" id="ks" role="status"></p></section>
+        <p class="lead" id="kn" hidden>You sign in with Google or Facebook, so there’s no GlitchSFX password to change.</p><p class="msg" id="ks" role="status"></p></section>
       <section class="sec end"><h2>Delete your account</h2><p class="lead">This removes your account, your free videos, your list of videos and all their sounds. It can’t be undone. If you have the monthly plan, it stops right away.</p>
         <div class="acts"><button type="button" class="pill line" id="d1">Delete my account</button></div>
         <form class="keys" id="df" hidden novalidate><div id="dp"><label for="dk">Type your password to confirm</label><input id="dk" type="password" autocomplete="current-password" maxlength="200"></div>
@@ -169,7 +169,7 @@ const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),sho
 const api=async(p,b)=>{let r;try{r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:undefined)}catch{throw Error('We can\u2019t reach the sound tool right now. Please try again in a moment.')}let d;try{d=await r.json()}catch{throw Error('We can\u2019t reach the sound tool right now. Please try again in a moment.')}if(!r.ok){const e=Error(d.error||'Something went wrong. Please try again.');e.code=r.status;throw e}return d};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 /* ---------- the list of videos: the server keeps it with the sounds; this browser keeps a copy ---------- */
-const KEY=()=>'pluck-videos:'+A.email, save=()=>{V=V.slice(0,500);localStorage.setItem(KEY(),JSON.stringify(V));list()};
+const KEY=()=>'glitchsfx-videos:'+A.email, save=()=>{V=V.slice(0,500);localStorage.setItem(KEY(),JSON.stringify(V));list()};
 const gone=v=>v.state==='done'&&!!v.lost;
 async function stored(){let L=[];try{L=JSON.parse(localStorage.getItem(KEY()))||[]}catch{}
   try{if(!on)throw 0;const d=await api('/api/videos'),had=new Set(d.videos.map(v=>v.id));F=d.folders;V=[...d.videos,...L.filter(v=>!had.has(v.id)).map(v=>v.state==='working'?{...v,state:'failed'}:v.state==='done'?{...v,lost:true,folder:''}:{...v,folder:''})].sort((a,b)=>b.at-a.at)}
@@ -280,7 +280,7 @@ addEventListener('hashchange',view);
   if(!A)return location.replace('signup.html?login');
   0;await join();await stored();meter();list();view();document.body.classList.add('in');
   if(new URLSearchParams(location.search).has('paid')){history.replaceState(null,'','dashboard.html#plan');view();$('pm').textContent=A.plan==='pro'?'Thank you. Your monthly plan is on.':'Your payment is being confirmed. This can take a minute, then reload this page.'}
-  const p=sessionStorage.getItem('pluck-link');sessionStorage.removeItem('pluck-link');const w=V.find(v=>v.state==='working');
+  const p=sessionStorage.getItem('glitchsfx-link');sessionStorage.removeItem('glitchsfx-link');const w=V.find(v=>v.state==='working');
   if(w){if(p)$('url').value=p;follow(w)}else if(p&&on)start(p)})();
 document.getElementById('skip').onclick=event=>{event.preventDefault();document.getElementById('content').focus()};
 </script>
