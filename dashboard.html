@@ -107,7 +107,7 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
   <aside class="side">
     <a class="logo" href="./"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#15181D"/><path d="M14 27v10M23 20v24M41 20v24M50 27v10" stroke="#fff" stroke-width="6"/><path d="M32 10v44" stroke="#FF6A3D" stroke-width="6"/></svg>Pluck</a>
     <nav class="menu" aria-label="Dashboard">
-      <a href="#videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>Home</a>
+      <a href="#videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>Get sounds</a>
       <a href="add.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add sounds</a>
       <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8"/></svg>Plan</a>
     </nav>
@@ -116,11 +116,12 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
   </aside>
   <main class="main" id="content" tabindex="-1">
     <div data-view="videos">
-      <div class="top"><h1>Add sounds to your video</h1><p class="lead">Choose a finished video, check the sounds Pluck adds, and download it.</p><div class="acts"><a class="pill full" href="add.html">Choose a video</a></div>
-        <form class="paste" id="paste" novalidate hidden><input id="url" type="url" inputmode="url" aria-label="Video link" placeholder="Paste a YouTube or Instagram link" autocomplete="off"><button class="pill full" id="get">Get the sounds</button></form>
+      <div class="top"><h1>Get the sounds out of a video</h1>
+        <form class="paste" id="paste" novalidate><input id="url" type="url" inputmode="url" aria-label="Video link" placeholder="Paste a YouTube or Instagram link" autocomplete="off"><button class="pill full" id="get">Get the sounds</button></form>
+        <p class="lead" id="rest" hidden>Getting sounds from a link is resting right now. Please try again later. You can still <a href="add.html">add sounds to your own video</a>.</p>
         <p class="msg" id="msg" role="status"></p></div>
-      <section class="sec"><div class="box"><div class="bar"><h2>Your videos</h2><input class="find" id="find" type="search" placeholder="Search" aria-label="Search your videos"></div><p class="lead" id="vn">Your videos and their sounds stay here until you remove them.</p><div class="tabs" id="tabs" role="group" aria-label="Folders"></div><div class="fact" id="ft" hidden><button type="button" class="quiet" id="fr">Rename folder</button><button type="button" class="quiet" id="fx">Delete folder</button></div><p class="msg" id="lm" role="status"></p><div class="vhead" id="vhead" aria-hidden="true"><span>Video</span><span class="when">Added</span><span>Length</span><span>Sounds</span><span>Status</span><span></span></div><ul class="vids" id="vids"></ul>
-        <p class="none" id="none">Nothing here yet. This list is for sounds taken out of a video link, which isn’t switched on online yet. Videos you add sounds to stay on your device.</p></div></section>
+      <section class="sec"><div class="box"><div class="bar"><h2>Your videos</h2><input class="find" id="find" type="search" placeholder="Search" aria-label="Search your videos"></div><p class="lead" id="vn">Your videos and their sounds stay here until you remove them. Running a video again uses another free video.</p><div class="tabs" id="tabs" role="group" aria-label="Folders"></div><div class="fact" id="ft" hidden><button type="button" class="quiet" id="fr">Rename folder</button><button type="button" class="quiet" id="fx">Delete folder</button></div><p class="msg" id="lm" role="status"></p><div class="vhead" id="vhead" aria-hidden="true"><span>Video</span><span class="when">Added</span><span>Length</span><span>Sounds</span><span>Status</span><span></span></div><ul class="vids" id="vids"></ul>
+        <p class="none" id="none">Nothing here yet. Paste a link above and its sounds will show up here.</p></div></section>
     </div>
     <div data-view="video" hidden>
       <div class="top"><a class="back" href="#videos">← All videos</a><h1 id="gh" tabindex="-1"></h1><p class="lead" id="gs"></p></div>
@@ -130,7 +131,7 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
           <div class="maybe" id="gm" hidden><h3>Maybe: you decide</h3><p class="lead">These are likely sound effects, but we aren’t fully sure. Play them and keep the ones you want.</p><ul class="files" id="may"></ul></div>
           <div class="acts"><a class="pill full" id="gz" download>Download all</a></div></div>
         <div class="box more" id="up" hidden><div><h2 id="uh"></h2><p class="lead">Pluck monthly is $10 a month. Cancel any time.</p></div><a class="pill gold" href="#plan">See the monthly plan</a></div>
-        <form class="tell box" id="gf" novalidate hidden><h3>Did we get it right?</h3><p id="gfw">Press “Wrong” next to any sound that isn’t a real effect, or has voice or music in it.</p>
+        <form class="tell box" id="gf" novalidate><h3>Did we get it right?</h3><p id="gfw">Press “Wrong” next to any sound that isn’t a real effect, or has voice or music in it.</p>
           <label for="gfm">Did we miss one? Say what it is and when it plays.</label><textarea id="gfm" rows="2" maxlength="500"></textarea>
           <label class="tick"><input type="checkbox" id="gfl"> Send the video link too, so we can check it</label><button class="pill line">Send feedback</button><p class="msg" id="gfs" role="status"></p></form>
       </section>
@@ -150,7 +151,7 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
           <label for="k2">New password, at least 8 characters</label><input id="k2" type="password" autocomplete="new-password" maxlength="200">
           <button class="pill full" id="kb">Change password</button></form>
         <p class="lead" id="kn" hidden>You sign in with Google or Facebook, so there’s no Pluck password to change.</p><p class="msg" id="ks" role="status"></p></section>
-      <section class="sec end"><h2>Delete your account</h2><p class="lead">This removes your account, your free videos, your list of videos and all their sounds. It can’t be undone.</p>
+      <section class="sec end"><h2>Delete your account</h2><p class="lead">This removes your account, your free videos, your list of videos and all their sounds. It can’t be undone. If you have the monthly plan, it stops right away.</p>
         <div class="acts"><button type="button" class="pill line" id="d1">Delete my account</button></div>
         <form class="keys" id="df" hidden novalidate><div id="dp"><label for="dk">Type your password to confirm</label><input id="dk" type="password" autocomplete="current-password" maxlength="200"></div>
           <div class="acts"><button class="pill red" id="d2">Yes, delete it for good</button><button type="button" class="pill line" id="d3">Keep my account</button></div></form>
@@ -165,13 +166,13 @@ dialog{margin:auto;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 4
 const $=id=>document.getElementById(id); let A,V=[],F=[],in_='',busy=false,au,ac,job='',shown='',link=''; const bad=new Set(),WRONG=$('gfw').textContent;
 const STEPS={'Waiting for its turn':3,'Getting the video':10,'Listening to the video':20,'Looking for sound effects':34,'Cutting and cleaning each sound':84,'Listening for famous voices':88,'Looking for sounds that come back':92,'Looking for quiet clicks and risers':94,'Collecting everything else that might be an effect':97};
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),short=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,m=>/[?&]v=/.test(m)?'?v='+m.match(/[?&]v=([^&#]*)/)[1]:'').replace(/\/$/,''),wait=s=>new Promise(r=>setTimeout(r,s));
-const DONE={'state': 'done', 'files': [{'name': 'Whoosh', 'file': 'Whoosh.wav', 'times': [1]},{'name': 'Boom', 'file': 'Boom.wav', 'times': [2]},{'name': 'Faahhh', 'file': 'Faahhh.wav', 'times': [4]}]},RUN=['Getting the video', 'Listening to the video', 'Looking for sound effects', 'Cutting and cleaning each sound', 'Collecting everything else that might be an effect'];let RAN={};const api=async(p,b)=>{if(b){if(!b.url)return{};const id='run'+Date.now();RAN[id]=Date.now();return{id}}const id=p.split('/').pop(),t=(Date.now()-(RAN[id]||0))/2200;return t<RUN.length?{state:'working',step:RUN[Math.floor(t)]}:DONE};
+const api=async(p,b)=>{let r;try{r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:undefined)}catch{throw Error('We can\u2019t reach the sound tool right now. Please try again in a moment.')}let d;try{d=await r.json()}catch{throw Error('We can\u2019t reach the sound tool right now. Please try again in a moment.')}if(!r.ok){const e=Error(d.error||'Something went wrong. Please try again.');e.code=r.status;throw e}return d};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 /* ---------- the list of videos: the server keeps it with the sounds; this browser keeps a copy ---------- */
 const KEY=()=>'pluck-videos:'+A.email, save=()=>{V=V.slice(0,500);localStorage.setItem(KEY(),JSON.stringify(V));list()};
 const gone=v=>v.state==='done'&&!!v.lost;
 async function stored(){let L=[];try{L=JSON.parse(localStorage.getItem(KEY()))||[]}catch{}
-  try{const d=await api('videos'),on=new Set(d.videos.map(v=>v.id));F=d.folders;V=[...d.videos,...L.filter(v=>!on.has(v.id)).map(v=>v.state==='working'?{...v,state:'failed'}:v.state==='done'?{...v,lost:true,folder:''}:{...v,folder:''})].sort((a,b)=>b.at-a.at)}
+  try{if(!on)throw 0;const d=await api('/api/videos'),had=new Set(d.videos.map(v=>v.id));F=d.folders;V=[...d.videos,...L.filter(v=>!had.has(v.id)).map(v=>v.state==='working'?{...v,state:'failed'}:v.state==='done'?{...v,lost:true,folder:''}:{...v,folder:''})].sort((a,b)=>b.at-a.at)}
   catch{V=L;F=[...new Set(L.map(v=>v.folder).filter(Boolean))]}}
 /* ---------- folders ---------- */
 let done=null;
@@ -182,13 +183,13 @@ $('bx').onclick=()=>$('box').close();
 $('bf').onsubmit=async e=>{e.preventDefault();$('by').disabled=$('by').ariaBusy=true;try{await done();$('box').close();save()}catch(x){$('bm').textContent=x.message}$('by').disabled=$('by').ariaBusy=false};
 const named=()=>{const n=$('bn').value.trim().replace(/\s+/g,' ');if(!n)throw Error('Give the folder a name.');return n};
 const free=(n,old)=>{if(F.some(f=>f!==old&&f.toLowerCase()===n.toLowerCase()))throw Error('You already have a folder with that name.')};
-async function addFolder(){const n=named();free(n);await api('folders',{do:'add',name:n});F.push(n);return n}
+async function addFolder(){const n=named();free(n);await api('/api/folders',{do:'add',name:n});F.push(n);return n}
 const newFolder=()=>dialog({title:'New folder',name:'',yes:'Create folder',go:async()=>{in_=await addFolder()}});
-const moveTo=v=>dialog({title:'Move to folder',text:short(v.link),pick:true,at:v.folder,yes:'Move',go:async()=>{const c=$('bc').value,n=c==='new'?await addFolder():c.slice(1);await api('move',{id:v.id,folder:n});v.folder=n}});
-$('fr').onclick=()=>{const old=in_;dialog({title:'Rename folder',name:old,yes:'Save',go:async()=>{const n=named();free(n,old);await api('folders',{do:'rename',old,name:n});F=F.map(f=>f===old?n:f);V.forEach(v=>{if(v.folder===old)v.folder=n});in_=n}})};
-$('fx').onclick=()=>{const old=in_;dialog({title:'Delete this folder?',text:'The videos in it aren\u2019t deleted. You\u2019ll still find them under All videos.',yes:'Delete folder',red:true,go:async()=>{await api('folders',{do:'drop',old});F=F.filter(f=>f!==old);V.forEach(v=>{if(v.folder===old)v.folder=''});in_=''}})};
-const removeVideo=v=>{const out=async()=>{V=V.filter(x=>x!==v)};if(v.state!=='done'||gone(v)){api('remove',{id:v.id}).catch(()=>{});out();save();return}
-  dialog({title:'Remove this video?',text:'Its sounds are deleted too, and that can\u2019t be undone. Download the ones you want first.',yes:'Remove video',red:true,go:async()=>{try{await api('remove',{id:v.id})}catch(e){if(e.code!==404)throw e}await out()}})};
+const moveTo=v=>dialog({title:'Move to folder',text:short(v.link),pick:true,at:v.folder,yes:'Move',go:async()=>{const c=$('bc').value,n=c==='new'?await addFolder():c.slice(1);await api('/api/move',{id:v.id,folder:n});v.folder=n}});
+$('fr').onclick=()=>{const old=in_;dialog({title:'Rename folder',name:old,yes:'Save',go:async()=>{const n=named();free(n,old);await api('/api/folders',{do:'rename',old,name:n});F=F.map(f=>f===old?n:f);V.forEach(v=>{if(v.folder===old)v.folder=n});in_=n}})};
+$('fx').onclick=()=>{const old=in_;dialog({title:'Delete this folder?',text:'The videos in it aren\u2019t deleted. You\u2019ll still find them under All videos.',yes:'Delete folder',red:true,go:async()=>{await api('/api/folders',{do:'drop',old});F=F.filter(f=>f!==old);V.forEach(v=>{if(v.folder===old)v.folder=''});in_=''}})};
+const removeVideo=v=>{const out=async()=>{V=V.filter(x=>x!==v)};if(v.state!=='done'||gone(v)){api('/api/remove',{id:v.id}).catch(()=>{});out();save();return}
+  dialog({title:'Remove this video?',text:'Its sounds are deleted too, and that can\u2019t be undone. Download the ones you want first.',yes:'Remove video',red:true,go:async()=>{try{await api('/api/remove',{id:v.id})}catch(e){if(e.code!==404)throw e}await out()}})};
 function tabs(){if(in_&&!F.includes(in_))in_='';const T=$('tabs');T.textContent='';T.hidden=!V.length&&!F.length;$('ft').hidden=!in_;
   for(const f of['',...F]){const b=el('button','',f||'All videos');b.type='button';b.title=f;b.setAttribute('aria-pressed',f===in_);b.append(el('span','',V.filter(v=>!f||v.folder===f).length));b.onclick=()=>{in_=f;list()};T.append(b)}
   const n=el('button','new','New folder');n.type='button';n.onclick=newFolder;T.append(n)}
@@ -196,7 +197,7 @@ const DOTS='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r
 function list(){
   tabs();
   const q=$('find').value.trim().toLowerCase(),L=V.filter(v=>v.link.toLowerCase().includes(q)&&(!in_||v.folder===in_));
-  $('vids').textContent='';$('vids').hidden=$('vhead').hidden=!L.length;$('vn').hidden=$('find').hidden=!V.length;$('none').hidden=!!L.length;$('none').textContent=V.length?(q?'No video matches that search.':'This folder is empty. Use the \u201c\u2026\u201d menu next to a video to move it here.'):'Nothing here yet. This list is for sounds taken out of a video link, which isn’t switched on online yet. Videos you add sounds to stay on your device.';
+  $('vids').textContent='';$('vids').hidden=$('vhead').hidden=!L.length;$('vn').hidden=$('find').hidden=!V.length;$('none').hidden=!!L.length;$('none').textContent=V.length?(q?'No video matches that search.':'This folder is empty. Use the \u201c\u2026\u201d menu next to a video to move it here.'):'Nothing here yet. Paste a link above and its sounds will show up here.';
   for(const v of L){const li=el('li'),old=gone(v),can=v.state==='working'||v.state==='done'&&!old,[k,st]=v.state==='working'?['run','Working '+Math.round(v.p||3)+'%']:v.state==='failed'?['no','Didn\u2019t work']:old?['','No longer here']:['ok','Done'];
     const open=()=>{location.hash='#video-'+v.id},b=el('button','name',short(v.link)),s=el('span','st '+k),m=el('details','dots'),sm=el('summary'),d=el('div');b.type='button';b.title=v.link;b.disabled=!can;b.onclick=open;li.dataset.id=v.id;
     s.append(el('i'),el('span','',st));s.lastChild.style.color='inherit';sm.innerHTML=DOTS;sm.setAttribute('aria-label','Options for '+short(v.link));
@@ -209,9 +210,12 @@ $('find').oninput=list;addEventListener('click',e=>document.querySelectorAll('.d
 function meter(){
   $('email').textContent=$('ae').textContent=$('ku').value=A.email;const own=A.password!==false;$('kf').hidden=!own;$('kn').hidden=own;$('dp').hidden=!own||Account.mode==='preview';const L=$('left');L.textContent='';const free=A.plan!=='pro';
   L.append(el('h2','',free?'Free plan':'Monthly plan'));
-  if(free){for(const[t,n,of]of[['Videos left',A.find_left,3]]){const p=el('p','',t),u=el('div','use'),b=el('i');b.style.width=100*n/of+'%';u.append(b);p.append(el('b','',n+' of '+of));L.append(p,u)}}
+  if(free){for(const[t,n,of]of[['Videos left',A.find_left,3]]){const p=el('p','',t),u=el('div','use'),b=el('i');b.style.width=Math.min(100,100*n/of)+'%';u.append(b);p.append(el('b','',n===Infinity?'No limit':n+' of '+of));L.append(p,u)}}
   $('cur').textContent=free?'You\u2019re on this plan.':'';$('buy').hidden=!free;$('bill').hidden=free}
-async function fresh(){try{const a=await Account.get();if(!a)return location.replace('signup.html?login');A=a;meter()}catch{}}
+async function fresh(){try{const a=await Account.get();if(!a)return location.replace('signup.html?login');const m=await api('/api/me').catch(()=>null);a.find_left=m&&m.name?m.left??Infinity:A.find_left;A=a;meter()}catch{}}
+/* shows this account to the sound tool, which answers with the videos left (null = the owner, no limit). The tool runs on its own computer: when that is off, the page says so. */
+let on=false;
+async function join(){try{const d=await api('/api/enter',{token:await Account.token()});A.find_left=d.left??Infinity;on=true}catch{on=false}$('paste').hidden=!on;$('rest').hidden=on}
 /* ---------- one video, open ---------- */
 const PLAY='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>',STOP='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg>';
 function hush(){if(au){au.pause();au=null}$('player').hidden=true;document.body.classList.remove('playing')}
@@ -226,24 +230,24 @@ function wave(cv,url){fetch(url).then(r=>r.arrayBuffer()).then(b=>{ac=ac||new (w
 function finish(v,d){
   blank(v);const n=d.files.length,s=d.files.filter(f=>!f.maybe).length,m=n-s;
   $('gh').textContent=s?(s===1?'One sound':s+' sounds')+', ready to use'+(m?', '+m+' maybe':''):m?(m===1?'One sound that might be an effect':m+' sounds that might be effects'):'No clean sounds this time';
-  $('gs').textContent='Example sounds. Sign up to get the ones from your own video.';
-  d.files.forEach((f,i)=>{const u='example/'+encodeURIComponent(f.file),li=el('li'),p=el('button','play'),t=el('div'),c=el('canvas'),w=el('div','does'),x=el('button','quiet','Wrong'),a=el('a','pill line','Download');
+  $('gs').textContent=n?'From '+short(v.link)+(v.len?' ('+clock(v.len)+')':'')+'. The sounds stay here until you remove them. Our copy of the video has been deleted.':'We couldn\u2019t find a clear sound effect in this video. If you can hear one, tell us below. Our copy of the video has been deleted.';
+  d.files.forEach((f,i)=>{const u='/api/jobs/'+v.id+'/'+i,li=el('li'),p=el('button','play'),t=el('div'),c=el('canvas'),w=el('div','does'),x=el('button','quiet','Wrong'),a=el('a','pill line','Download');
     p.type=x.type='button';p.innerHTML=PLAY;p.setAttribute('aria-label','Play '+f.name);p.onclick=()=>sound(f.name,u);
     const at=[...new Set(f.times.map(clock))];t.append(el('b','',f.name),el('span','','Plays at '+at.slice(0,6).join(', ')+(at.length>6?' and '+(at.length-6)+' more':'')));c.setAttribute('aria-hidden','true');wave(c,u);
     x.setAttribute('aria-pressed','false');x.setAttribute('aria-label',f.name+' is wrong');x.onclick=()=>{bad.has(i)?bad.delete(i):bad.add(i);x.setAttribute('aria-pressed',bad.has(i));$('gfs').textContent='';$('gfw').textContent=bad.size?(bad.size===1?'1 sound':bad.size+' sounds')+' marked wrong. Press \u201cSend feedback\u201d below to tell us.':WRONG};
-    a.href=u;a.setAttribute('download',f.file);a.setAttribute('aria-label','Download '+f.name);w.append(a);li.append(p,t,c,w);$(f.maybe?'may':'sure').append(li)});
-  $('gm').hidden=!m;$('sure').hidden=!s;$('ga').hidden=false;$('gl').hidden=!n;$('gz').href='example/all.zip';offer()}
+    a.href=u+'?download';a.setAttribute('download',f.file);a.setAttribute('aria-label','Download '+f.name);w.append(x,a);li.append(p,t,c,w);$(f.maybe?'may':'sure').append(li)});
+  $('gm').hidden=!m;$('sure').hidden=!s;$('ga').hidden=false;$('gl').hidden=!n;$('gz').href='/api/jobs/'+v.id+'/all.zip';offer()}
 /* the monthly plan is offered here, after the sounds, and only to people on the free plan */
-function offer(){$('up').hidden=A.plan==='pro';$('uh').textContent=A.find_left?(A.find_left===1?'1 more video is':A.find_left+' more videos are')+' on us':'You\u2019ve used your 3 free videos'}
+function offer(){$('up').hidden=A.plan==='pro'||A.find_left===Infinity;$('uh').textContent=A.find_left?(A.find_left===1?'1 more video is':A.find_left+' more videos are')+' on us':'You\u2019ve used your 3 free videos'}
 function trouble(v,m){blank(v);$('gh').textContent='That didn\u2019t work';$('gs').textContent=m}
 async function show(v){
   if(v.state==='working')working(v);
-  else{blank(v);$('gh').textContent='One moment\u2026';$('gs').textContent='';try{const d=await api('jobs/'+v.id);if(shown===v.id)finish(v,d)}catch(e){if(e.code===404)v.lost=true;if(shown===v.id)trouble(v,e.message);save()}}
+  else{blank(v);$('gh').textContent='One moment\u2026';$('gs').textContent='';try{const d=await api('/api/jobs/'+v.id);if(shown===v.id)finish(v,d)}catch(e){if(e.code===404)v.lost=true;if(shown===v.id)trouble(v,e.message);save()}}
   $('gh').focus({preventScroll:true})}
 async function follow(v){
   busy=true;$('get').disabled=true;v.p=3;let d,m;
   try{for(let miss=0;;){
-    await wait(1000);try{d=await api('jobs/'+v.id);miss=0}catch(e){if(e.code===404||++miss>4)throw e;continue}
+    await wait(1000);try{d=await api('/api/jobs/'+v.id);miss=0}catch(e){if(e.code===404||++miss>30)throw e;continue}
     if(d.state==='done')break;if(d.state==='failed')throw Error(d.error);
     v.p=Math.max(v.p,STEPS[d.step]||3);if(d.step==='Looking for sound effects')v.p=Math.min(82,v.p+1.1);
     v.t=d.step==='Waiting for its turn'&&d.ahead?'Waiting: '+d.ahead+(d.ahead===1?' video is':' videos are')+' before yours':d.step;progress(v,v.t)}
@@ -251,15 +255,15 @@ async function follow(v){
   }catch(e){v.state='failed';m=e.message}
   save();busy=false;$('get').disabled=false;await fresh();if(shown===v.id){m?trouble(v,m):finish(v,d);$('gh').focus({preventScroll:true})}}
 async function start(u){
-  if(!$('paste').offsetParent)location.hash='#videos';if(busy){$('msg').textContent='One video at a time. This one is still being worked on.';return}
+  if(!on)return;if(!$('paste').offsetParent)location.hash='#videos';if(busy){$('msg').textContent='One video at a time. This one is still being worked on.';return}
   if(A.plan!=='pro'&&A.find_left<1){$('pm').textContent='You\u2019ve used your 3 free videos.';location.hash='#plan';return}
   busy=true;$('msg').textContent='Sending the link\u2026';
-  try{const j=await api('jobs',{url:u,folder:in_}),v={id:j.id,link:u,at:Date.now(),state:'working',folder:in_};$('url').value='';$('msg').textContent='';V.unshift(v);save();location.hash='#video-'+v.id;await follow(v)}
-  catch(e){busy=false;$('url').value=u;$('msg').textContent=e.message;if(e.code===401){$('msg').textContent=Account.mode==='preview'?'This browser can\u2019t use the sound tool yet. Close the preview window, then open \u201cStart the preview\u201d again.':'The sound tool isn\u2019t open to this account yet.'}}}
+  try{const j=await api('/api/jobs',{url:u,folder:in_}),v={id:j.id,link:u,at:Date.now(),state:'working',folder:in_};$('url').value='';$('msg').textContent='';V.unshift(v);save();location.hash='#video-'+v.id;await follow(v)}
+  catch(e){busy=false;$('url').value=u;$('msg').textContent=e.message;if(e.code===401)$('msg').textContent='Please log out, log in again and paste the link once more.'}}
 $('paste').onsubmit=e=>{e.preventDefault();const v=$('url').value.trim();let ok=false;try{const u=new URL(v);ok=/^https?:$/.test(u.protocol)&&u.hostname.includes('.')}catch{}if(!ok){$('msg').textContent='That doesn\u2019t look like a link. Copy the full address, starting with https://';return}start(v)};
-$('gf').onsubmit=async e=>{e.preventDefault();const m=$('gfm').value.trim();if(!bad.size&&!m){$('gfs').textContent='Mark a wrong sound or write what we missed first.';return}try{await api('feedback',{job,wrong:[...bad],missed:m,link:$('gfl').checked?link:''});$('gfm').value='';$('gfs').textContent='Thank you. We\u2019ll use this to get it right next time.'}catch(x){$('gfs').textContent=x.message}};
+$('gf').onsubmit=async e=>{e.preventDefault();const m=$('gfm').value.trim();if(!bad.size&&!m){$('gfs').textContent='Mark a wrong sound or write what we missed first.';return}try{await api('/api/feedback',{job,wrong:[...bad],missed:m,link:$('gfl').checked?link:''});$('gfm').value='';$('gfs').textContent='Thank you. We\u2019ll use this to get it right next time.'}catch(x){$('gfs').textContent=x.message}};
 $('bill').onclick=async()=>{try{location.href=await Account.billing()}catch(e){$('pm').textContent=e.message}};
-$('out').onclick=async()=>{try{await Account.logout();location.href='./'}catch(e){$('msg').textContent=e.message}};
+$('out').onclick=async()=>{try{await api('/api/leave',{ok:true}).catch(()=>{});await Account.logout();location.href='./'}catch(e){$('msg').textContent=e.message}};
 /* ---------- account settings ---------- */
 const ask=on=>{$('df').hidden=!on;$('d1').hidden=on;$('dk').value='';$('ds').textContent='';(on?($('dp').hidden?$('d2'):$('dk')):$('d1')).focus()};
 $('kf').onsubmit=async e=>{e.preventDefault();const a=$('k1').value,b=$('k2').value;
@@ -268,14 +272,16 @@ $('kf').onsubmit=async e=>{e.preventDefault();const a=$('k1').value,b=$('k2').va
 $('d1').onclick=()=>ask(true);$('d3').onclick=()=>ask(false);
 $('df').onsubmit=async e=>{e.preventDefault();if(busy){$('ds').textContent='A video is still being worked on. Wait for it to finish first.';return}
   if(!$('dp').hidden&&!$('dk').value){$('ds').textContent='Type your password to confirm.';$('dk').focus();return}
-  $('d2').disabled=$('d2').ariaBusy=true;try{await Account.remove($('dk').value);await api('forget',{ok:true}).catch(()=>{});localStorage.removeItem(KEY());location.href='./'}catch(x){$('ds').textContent=x.message;$('d2').disabled=$('d2').ariaBusy=false}};
+  $('d2').disabled=$('d2').ariaBusy=true;try{await Account.remove($('dk').value);await api('/api/forget',{ok:true}).catch(()=>{});localStorage.removeItem(KEY());location.href='./'}catch(x){$('ds').textContent=x.message;$('d2').disabled=$('d2').ariaBusy=false}};
 /* ---------- the pages of the dashboard ---------- */
 function view(){const one=location.hash.startsWith('#video-')&&V.find(v=>'#video-'+v.id===location.hash),h=one?'video':['plan','account'].find(x=>'#'+x===location.hash)||'videos';if(one)show(one);else{shown='';hush()}document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==h);document.querySelectorAll('.menu a,.me a').forEach(a=>a.hash==='#'+(one?'videos':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h!=='plan')$('pm').textContent='';scrollTo(0,0)}
 addEventListener('hashchange',view);
 (async()=>{try{A=await Account.get()}catch(e){document.body.textContent=e.message;document.body.classList.add('in');return}
   if(!A)return location.replace('signup.html?login');
-  0;V=[];meter();list();view();document.body.classList.add('in');
-  sessionStorage.removeItem('pluck-link')})();
+  0;await join();await stored();meter();list();view();document.body.classList.add('in');
+  if(new URLSearchParams(location.search).has('paid')){history.replaceState(null,'','dashboard.html#plan');view();$('pm').textContent=A.plan==='pro'?'Thank you. Your monthly plan is on.':'Your payment is being confirmed. This can take a minute, then reload this page.'}
+  const p=sessionStorage.getItem('pluck-link');sessionStorage.removeItem('pluck-link');const w=V.find(v=>v.state==='working');
+  if(w){if(p)$('url').value=p;follow(w)}else if(p&&on)start(p)})();
 document.getElementById('skip').onclick=event=>{event.preventDefault();document.getElementById('content').focus()};
 </script>
 </body>

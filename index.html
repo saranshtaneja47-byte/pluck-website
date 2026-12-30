@@ -107,7 +107,7 @@ footer{background:#1B2027;color:#B4BCC6;padding:48px var(--pad) 40px;font-size:1
       <input id="url" type="url" inputmode="url" aria-label="Video link" placeholder="Paste a video link" autocomplete="off">
       <button class="pill">Get the sounds</button>
     </form>
-    <p class="msg" id="msg" role="status">Getting sounds from a link isn’t switched on online yet. Adding sounds to your own video works now.</p>
+    <p class="msg" id="msg" role="status"></p>
     <p class="also">Is it your own video that needs sounds? <a href="add.html">Add sounds to a video</a></p>
   </div>
   <div class="demo">
@@ -236,7 +236,9 @@ $('paste').onsubmit=async e=>{
   try{location.href=await Account.get()?'dashboard.html':'signup.html'}catch(x){$('msg').textContent=x.message}
 };
 Account.get().then(a=>{if(a){for(const i of['login','login2','login3'])$(i).remove();$('join').textContent='Dashboard';$('join').href='dashboard.html';document.querySelectorAll('[data-google]').forEach(b=>b.remove());for(const i of['start','free']){$(i).textContent='Open your dashboard';$(i).href='dashboard.html'}}}).catch(()=>{});
-const SOON=$('msg').textContent;addEventListener('pageshow',()=>{$('msg').textContent=SOON});
+let rest='';addEventListener('pageshow',()=>{$('msg').textContent=rest});
+/* the sound tool runs on its own computer: when that is off, the page says so */
+fetch('/api/me').then(r=>r.json()).catch(()=>{rest='Getting sounds from a link is resting right now. Adding sounds to your own video works.';if(!$('msg').textContent)$('msg').textContent=rest});
 /* the menu on phones */
 const menu=on=>{$('nav').classList.toggle('open',on);$('menu').setAttribute('aria-expanded',on);$('menu').textContent=on?'Close':'Menu'};
 $('menu').onclick=()=>menu(!$('nav').classList.contains('open'));$('links').onclick=()=>menu(false);

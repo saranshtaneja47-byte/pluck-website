@@ -85,6 +85,7 @@ const Account=(()=>{
     if(mode==='early')keep(await db('/auth/v1/token?grant_type=id_token',{provider:'google',id_token:h.get('id_token'),nonce:g.nonce})); else write(NOW,{email:t.email}); return true}
   return{
     async returned(){await get(); const mail=mode==='early'&&await fromEmail(); return mail||mode==='preview'&&await fromFacebook()||(mode==='preview'||mode==='early')&&!!GOOGLE_ID&&returned()},
+    async token(){return mode==='early'?(await must()).at:''},      // proves to the sound tool who is asking
     get, showHuman, get mode(){return mode}, facebook:!!DB.url||!!FACEBOOK_ID&&(LOCAL||FACEBOOK_OPEN),   // false hides the Facebook button. With the database, it shows and says it isn't open yet
     signup:(e,p)=>enter('/api/signup',e,p), login:(e,p)=>enter('/api/login',e,p),
     async forgot(email){await ready(); if(mode==='live')await call('/api/forgot',{email}); if(mode==='early')await db('/auth/v1/recover?redirect_to='+encodeURIComponent(back()),{email,...await human()}); return mode},
