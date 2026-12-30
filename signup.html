@@ -60,7 +60,7 @@ header{background:var(--band);color:var(--on);border:0;padding:0 max(20px,calc((
 .go:disabled{opacity:1;color:transparent;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 20' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M4 8v4M10 5v10M16 2v16M22 6v8M28 3v14M34 6v8M40 8v4'%3E%3Canimate attributeName='d' dur='.9s' repeatCount='indefinite' values='M4 8v4M10 5v10M16 2v16M22 6v8M28 3v14M34 6v8M40 8v4;M4 5v10M10 8v4M16 6v8M22 2v16M28 7v6M34 3v14M40 6v8;M4 8v4M10 5v10M16 2v16M22 6v8M28 3v14M34 6v8M40 8v4'/%3E%3C/path%3E%3C/svg%3E") center/44px 20px no-repeat}
 .offer{text-align:center}.offer p+p{margin-top:6px;font-size:17px;text-wrap:balance}footer{background:#1B2027;color:#B4BCC6;border:0;padding:28px max(20px,calc((100vw - 1200px)/2)) 36px}footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}footer :focus-visible{outline-color:#FF8A63}
 </style>
-<style>[data-netlify-deploy-id],iframe[src*="netlify"]{display:none!important}</style></head>
+<link rel="stylesheet" href="ui.css"><style>[data-netlify-deploy-id],iframe[src*="netlify"]{display:none!important}</style></head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <noscript><p class="nojs">Pluck needs JavaScript, and it’s turned off in this browser. Turn it on in your browser settings, then reload this page.</p></noscript>
@@ -112,8 +112,8 @@ function good(t){say(t);$('said').classList.add('good')}
 function to(m){mode=m;history.replaceState(null,'',m==='signup'?'signup.html':'signup.html?'+m);$('pw').value='';face();scrollTo(0,0);if(m!=='reset')Account.showHuman($('hb')).catch(()=>{})}
 $('swap').onclick=()=>to(mode==='login'?'signup':'login');$('top').onclick=()=>to(mode==='signup'?'login':'signup');$('fp').onclick=()=>{to('forgot');$('em').focus({preventScroll:true})};
 $('eye').onclick=()=>{const s=$('pw').type==='password';$('pw').type=s?'text':'password';$('eye').textContent=s?'Hide':'Show';$('eye').setAttribute('aria-label',s?'Hide password':'Show password')};
-async function run(f){if(busy)return;busy=true;$('go').disabled=true;say('');try{if(await f())location.href='dashboard.html'}catch(e){say(e.message)}busy=false;$('go').disabled=false}
-document.querySelector('[data-who=facebook]').hidden=!Account.facebook;document.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>run(()=>Account.social(b.dataset.who)));
+async function run(f,b=$('go')){if(busy)return;busy=true;$('go').disabled=true;b.ariaBusy=true;say('');try{if(await f())location.href='dashboard.html'}catch(e){say(e.message)}busy=false;$('go').disabled=false;b.ariaBusy=false}
+document.querySelector('[data-who=facebook]').hidden=!Account.facebook;document.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>run(()=>Account.social(b.dataset.who),b));
 $('form').onsubmit=e=>{e.preventDefault();const m=$('em').value.trim(),p=$('pw').value,log=mode==='login';
   if(mode!=='reset'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return say('Type your full email address, like name@example.com.','em');
   if(mode!=='forgot'&&(log?!p:p.length<8))return say(log?'Type your password.':'Your password needs at least 8 characters.','pw');
