@@ -8,7 +8,7 @@ const Account=(()=>{
   const GOOGLE_ID='1095456206445-5s0rfeuaaboa6djbroo1tjm5imv56hua.apps.googleusercontent.com',PAY_LINK='',FACEBOOK_ID='1888429685802448',FACEBOOK_OPEN=false;
   /* The sign-up database (Supabase). Both values are public by design: the key only lets a visitor sign up, log in and delete their own account.
      The secret (service) key must never be written here. Filled in = accounts are real; empty = pretend. The owner sees everyone who signed up at supabase.com, project pluck, Authentication, Users. */
-  const DB={url:'https://czseniuknyzhkrqdfkdt.supabase.co',key:'sb_publishable_xQyfkmukNasv0BKxBpVJ4g_fPJn_o2L'},WHO='pluck-login';
+  const DB={url:'https://czseniuknyzhkrqdfkdt.supabase.co',key:'sb_publishable_xQyfkmukNasv0BKxBpVJ4g_fPJn_o2L'},WHO='pluck-login',WAIT='pluck-confirm';
   /* The "are you human" check (Cloudflare Turnstile). HUMAN is its public "site key"; empty = no check. Its secret key belongs only in Supabase: Authentication, Attack Protection.
      Order matters: publish the site key here FIRST, then switch the check on in Supabase. The other way round, nobody can sign up or log in with an email. Google sign-up doesn't use it. */
   const HUMAN='0x4AAAAAAHIPpM65hGBlAjpB';
@@ -48,7 +48,7 @@ const Account=(()=>{
   async function get(){if(DB.url){mode='early';return early(await signedIn())} try{const a=await call('/api/account');mode='live';return a}catch(e){if(e.code===401){mode='live';return null} if(e.code!==404)throw e; mode=LOCAL?'preview':'closed';return mode==='preview'?preview():null}}
   const ready=async()=>{if(!mode)await get(); if(mode==='closed')throw Error('Sign-up isn\u2019t available right now.')};
   async function enter(path,email,password){await ready(); if(mode==='live')return call(path,{email,password});
-    if(mode==='early'){const d=await db(path==='/api/signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password,...await human()}); if(!d.access_token)return null; keep(d); return get()} write(NOW,{email}); return preview()}
+    if(mode==='early'){const up=path==='/api/signup',d=await db(up?'/auth/v1/signup?redirect_to='+encodeURIComponent(back()):'/auth/v1/token?grant_type=password',{email,password,...await human()}); if(!d.access_token){write(WAIT,email.toLowerCase());return null} keep(d); return get()} write(NOW,{email}); return preview()}
   /* Google's own "Choose an account" page, without a backend: Google sends the visitor back here with who they are, after the # (never sent to any server).
      It only fills in the email of the preview. A real account must be checked by the backend: /auth/google in FRONTEND.md. */
   const back=()=>location.origin+location.pathname.replace(/[^/]*$/,'')+(LOCAL&&/\.html$/.test(location.pathname)?'signup.html':'signup');
@@ -68,6 +68,14 @@ const Account=(()=>{
     let d={}; try{d=await(await fetch('https://graph.facebook.com/v27.0/me?'+new URLSearchParams({fields:'email',access_token:v('access_token')}),{referrerPolicy:'no-referrer'})).json()}catch{throw no} if(d.error||!d.id)throw no;
     if(!d.email)throw Error('Facebook didn\u2019t share an email address. Please use Google or type your email.');
     write(NOW,{email:d.email}); return true}
+  /* Somebody opened the link in our email: Supabase sends them back here with their login after the #. True = logged in, 'confirmed' = their email is confirmed but they must log in.
+     Only the browser that signed up with that email is logged in by the link, so nobody can be put into another person's account by a link they were sent. A password reset link is handled by signup.html. */
+  async function fromEmail(){
+    const h=new URLSearchParams(location.hash.slice(1)); if(h.has('state')||h.get('type')==='recovery')return false;
+    if(h.has('error_code')||h.has('error')){history.replaceState(null,'',location.pathname);throw Error(h.get('error_code')==='otp_expired'?'That link has expired or was already used. Try logging in. If that doesn\u2019t work, ask for a new link.':'That link didn\u2019t work. Please try again.')}
+    if(!h.get('access_token')||!h.get('refresh_token'))return false;
+    history.replaceState(null,'',location.pathname); const user=await db('/auth/v1/user',null,{method:'GET',as:h.get('access_token')}),mine=read(WAIT,null)===(user.email||'').toLowerCase(); localStorage.removeItem(WAIT);
+    if(!mine)return 'confirmed'; keep({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600,user}); return true}
   async function returned(){                                               // true = Google just sent this visitor back
     const h=new URLSearchParams(location.hash.slice(1)); if(!h.has('state')||!(h.has('id_token')||h.has('error')))return false;
     history.replaceState(null,'',location.pathname); let g=null; try{g=JSON.parse(sessionStorage.getItem('pluck-google'))}catch{} sessionStorage.removeItem('pluck-google');
@@ -76,10 +84,10 @@ const Account=(()=>{
     if(!g||h.get('state')!==g.state||t.nonce!==await mixed(g.nonce)||t.aud!==GOOGLE_ID||!/^(https:\/\/)?accounts\.google\.com$/.test(t.iss)||t.exp*1000<Date.now()||!t.email)throw Error('Google couldn\u2019t sign you in. Please try again.');
     if(mode==='early')keep(await db('/auth/v1/token?grant_type=id_token',{provider:'google',id_token:h.get('id_token'),nonce:g.nonce})); else write(NOW,{email:t.email}); return true}
   return{
-    async returned(){await get(); return mode==='preview'&&await fromFacebook()||(mode==='preview'||mode==='early')&&!!GOOGLE_ID&&returned()},
+    async returned(){await get(); const mail=mode==='early'&&await fromEmail(); return mail||mode==='preview'&&await fromFacebook()||(mode==='preview'||mode==='early')&&!!GOOGLE_ID&&returned()},
     get, showHuman, get mode(){return mode}, facebook:!!DB.url||!!FACEBOOK_ID&&(LOCAL||FACEBOOK_OPEN),   // false hides the Facebook button. With the database, it shows and says it isn't open yet
     signup:(e,p)=>enter('/api/signup',e,p), login:(e,p)=>enter('/api/login',e,p),
-    async forgot(email){await ready(); if(mode==='live')await call('/api/forgot',{email}); if(mode==='early')await db('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email,...await human()}); return mode},
+    async forgot(email){await ready(); if(mode==='live')await call('/api/forgot',{email}); if(mode==='early')await db('/auth/v1/recover?redirect_to='+encodeURIComponent(back()),{email,...await human()}); return mode},
     async reset(token,password){await ready(); if(mode==='live')await call('/api/reset',{token,password}); if(mode==='early')await db('/auth/v1/user',{password},{method:'PUT',as:token}); return mode},
     async password(current,password){await ready(); if(mode==='live')await call('/api/password',{current,password}); if(mode==='early'){const n=await must(); keep(await db('/auth/v1/token?grant_type=password',{email:n.email,password:current,...await human()})); await db('/auth/v1/user',{password},{method:'PUT',as:read(WHO,{}).at}); await db('/auth/v1/logout?scope=others',null,{as:read(WHO,{}).at}).catch(()=>{})} return mode},
     async remove(password){await ready(); if(mode==='live')await call('/api/delete',{password}); else if(mode==='early'){const n=await must(); if(n.pw)keep(await db('/auth/v1/token?grant_type=password',{email:n.email,password,...await human()})); await db('/rest/v1/rpc/delete_me',{},{as:read(WHO,{}).at}); localStorage.removeItem(WHO)} else{const n=read(NOW,null),t=read(ALL,{}); if(n){delete t[n.email]; write(ALL,t)}} localStorage.removeItem(NOW)},

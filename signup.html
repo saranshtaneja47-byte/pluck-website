@@ -119,9 +119,9 @@ $('form').onsubmit=e=>{e.preventDefault();const m=$('em').value.trim(),p=$('pw')
   if(mode!=='forgot'&&(log?!p:p.length<8))return say(log?'Type your password.':'Your password needs at least 8 characters.','pw');
   if(mode==='forgot')return run(async()=>{const w=await Account.forgot(m);good(w==='preview'?'Preview: no email was sent. On the real site, a link would be on its way to you.':'If there’s an account with that email, a link is on its way. It works for one hour. Check your spam folder too.');return false});
   if(mode==='reset')return run(async()=>{const w=await Account.reset(token,p);to('login');good(w==='preview'?'Preview: nothing was changed.':'Your new password is saved. Log in with it now.');return false});
-  run(async()=>{const a=await(log?Account.login(m,p):Account.signup(m,p));$('pw').value='';if(!a)good('Almost there. We’ve emailed you a link: open it to finish.');return !!a})};
+  run(async()=>{const a=await(log?Account.login(m,p):Account.signup(m,p));$('pw').value='';if(!a)good('Almost there. We’ve emailed you a link: open it to finish. Check your spam folder too.');return !!a})};
 
-face(); Account.returned().then(()=>Account.get()).then(a=>{if(a&&mode!=='reset')return location.replace('dashboard.html');0;}).catch(e=>say(e.message)).then(()=>{const t=$('said').textContent;face();say(t);if(!$('hb').hidden)Account.showHuman($('hb')).catch(()=>{})});
+let sure=false; face(); Account.returned().then(x=>{sure=x==='confirmed';return Account.get()}).then(a=>{if(a&&mode!=='reset')return location.replace('dashboard.html');0;}).catch(e=>say(e.message)).then(()=>{const t=$('said').textContent;if(sure){mode='login';history.replaceState(null,'','signup.html?login')}face();if(sure)good('Your email is confirmed. Log in to start.');else say(t);if(!$('hb').hidden)Account.showHuman($('hb')).catch(()=>{})});
 </script>
 </body>
 </html>
