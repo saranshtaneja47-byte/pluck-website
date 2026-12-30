@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payment | Pluck</title>
+<title>Payment | GlitchSFX</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="robots" content="noindex">
@@ -33,16 +33,16 @@ footer{background:var(--ink);color:#d9c3cb;padding:24px var(--pad);font-size:14p
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<noscript><style>body{visibility:visible}main{display:none}</style><p class="nojs">Pluck needs JavaScript, and it’s turned off in this browser. Turn it on in your browser settings, then reload this page.</p></noscript>
+<noscript><style>body{visibility:visible}main{display:none}</style><p class="nojs">GlitchSFX needs JavaScript, and it’s turned off in this browser. Turn it on in your browser settings, then reload this page.</p></noscript>
 <p class="preview" id="preview" hidden>Test site: nothing here is real yet. No account is made, nothing is charged, and what you type isn’t sent to us. Please don’t use a real password.</p>
-<header><a class="logo" href="./">Pluck</a><a href="dashboard.html#plan">Back to your plan</a></header>
+<header><a class="logo" href="./">GlitchSFX</a><a href="dashboard.html#plan">Back to your plan</a></header>
 <main id="content" tabindex="-1">
   <h1>Get the monthly plan</h1>
   <div class="two">
     <form class="card" id="f"><fieldset><legend>How do you want to pay?</legend><label class="opt"><input type="radio" name="m" value="card" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500h18v11H3zM3 10h18M6.500 14.500h4"/></svg><span><b>Card</b><small>Credit or debit card</small></span></label><label class="opt"><input type="radio" name="m" value="google_pay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span><b>Google Pay</b><small>Pay with your Google account</small></span></label><label class="opt"><input type="radio" name="m" value="apple_pay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg><span><b>Apple Pay</b><small>On an Apple device</small></span></label><label class="opt"><input type="radio" name="m" value="upi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h2"/></svg><span><b>UPI</b><small>For India. Pay in rupees with your UPI app</small></span></label><label class="opt"><input type="radio" name="m" value="paypal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14v12H4zM4 7l10-3v3M14 12h6v3h-6z"/></svg><span><b>PayPal</b><small>Pay with your PayPal account</small></span></label></fieldset>
       <button class="go" id="go">Continue to payment</button><p class="said" id="said" role="status"></p>
-      <p class="small">You’ll finish on our payment company’s own secure page. Pluck never sees or keeps your card number.</p></form>
-    <section class="card sum"><h2>Pluck monthly</h2><ul><li>Get the sound effects out of other videos</li><li>Add sound effects to your own video (coming soon)</li></ul>
+      <p class="small">You’ll finish on our payment company’s own secure page. GlitchSFX never sees or keeps your card number.</p></form>
+    <section class="card sum"><h2>GlitchSFX monthly</h2><ul><li>Get the sound effects out of other videos</li><li>Add sound effects to your own video (coming soon)</li></ul>
       <p class="row"><span>Every month</span><b>$10</b></p>
       <p class="small">It renews each month until you cancel. You can cancel any time from your dashboard. If tax applies where you live, you’ll see it before you pay. By continuing, you agree to our <a href="terms.html">terms</a>.</p></section>
   </div>
@@ -51,7 +51,7 @@ footer{background:var(--ink);color:#d9c3cb;padding:24px var(--pad);font-size:14p
 <script src="account.js"></script>
 <script>
 const $=i=>document.getElementById(i);
-(async()=>{try{const a=await Account.get();if(!a){sessionStorage.setItem('pluck-next','checkout.html');return location.replace('signup.html')}if(a.plan==='pro')return location.replace('dashboard.html#plan');$('preview').hidden=Account.mode!=='preview'}catch(e){$('said').textContent=e.message}document.body.classList.add('in')})();
+(async()=>{try{const a=await Account.get();if(!a){sessionStorage.setItem('glitchsfx-next','checkout.html');return location.replace('signup.html')}if(a.plan==='pro')return location.replace('dashboard.html#plan');$('preview').hidden=Account.mode!=='preview'}catch(e){$('said').textContent=e.message}document.body.classList.add('in')})();
 $('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('said').textContent='One moment\u2026';try{const u=await Account.pay(new FormData(e.target).get('m'));if(u){location.href=u;return}$('said').textContent='Payments aren\u2019t open yet. Nothing was charged.'}catch(x){$('said').textContent=x.code===404?'Payments aren\u2019t open yet. Nothing was charged.':x.message}$('go').disabled=false};
 addEventListener('pageshow',()=>{$('go').disabled=false});
 </script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your sounds | Pluck</title>
+<title>Your sounds | GlitchSFX</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="robots" content="noindex">
@@ -87,11 +87,11 @@ h1{font-size:clamp(38px,4.6vw,68px);line-height:1.05}
 </head>
 <body>
 <a class="skip" href="#content" onclick="event.preventDefault();document.getElementById('content').focus()">Skip to content</a>
-<noscript><style>body{visibility:visible}.app{display:none}</style><p class="nojs">Pluck needs JavaScript, and it’s turned off in this browser. Turn it on in your browser settings, then reload this page.</p></noscript>
+<noscript><style>body{visibility:visible}.app{display:none}</style><p class="nojs">GlitchSFX needs JavaScript, and it’s turned off in this browser. Turn it on in your browser settings, then reload this page.</p></noscript>
 <p class="preview" id="preview" hidden>Test site: nothing here is real yet. No account is made, nothing is charged, and what you type isn’t sent to us. Please don’t use a real password.</p>
 <div class="app">
   <aside class="side">
-    <a class="logo" href="./">Pluck</a>
+    <a class="logo" href="./">GlitchSFX</a>
     <nav class="menu" aria-label="Dashboard">
       <a href="#videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>Get sounds</a>
       <a href="#add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add sounds</a>
@@ -120,13 +120,13 @@ h1{font-size:clamp(38px,4.6vw,68px);line-height:1.05}
     </div>
     <div data-view="add" hidden>
       <div class="top"><h1>Add sounds to your video</h1></div>
-      <section class="sec"><h2>We’re still building this</h2><p class="lead">You’ll be able to give Pluck your own video and have sound effects put in. Your free trial stays here until it’s ready.</p><div class="acts"><a class="pill full" href="#videos">Get sounds from a video</a></div></section>
+      <section class="sec"><h2>We’re still building this</h2><p class="lead">You’ll be able to give GlitchSFX your own video and have sound effects put in. Your free trial stays here until it’s ready.</p><div class="acts"><a class="pill full" href="#videos">Get sounds from a video</a></div></section>
     </div>
     <div data-view="plan" hidden>
       <div class="top"><h1>Your plan</h1><p class="msg" id="pm" role="status"></p></div>
       <section class="sec"><div class="price">
         <div><h2>Free</h2><p><b>$0</b></p><ul><li>3 trials to get sounds from a video</li><li>1 trial to add sounds to your video (coming soon)</li><li>No credit card needed</li></ul><span class="lead" id="cur"></span></div>
-        <div><h2>Pluck monthly</h2><p><b>$10</b> a month</p><ul><li>Get the sound effects out of other videos</li><li>Add sound effects to your own video (coming soon)</li><li>Cancel any time</li></ul><a class="pill gold" id="buy" href="checkout.html">Get the monthly plan</a><button type="button" class="pill gold" id="bill" hidden>Change payment or cancel</button></div>
+        <div><h2>GlitchSFX monthly</h2><p><b>$10</b> a month</p><ul><li>Get the sound effects out of other videos</li><li>Add sound effects to your own video (coming soon)</li><li>Cancel any time</li></ul><a class="pill gold" id="buy" href="checkout.html">Get the monthly plan</a><button type="button" class="pill gold" id="bill" hidden>Change payment or cancel</button></div>
       </div></section>
     </div>
     <div data-view="account" hidden>
@@ -136,7 +136,7 @@ h1{font-size:clamp(38px,4.6vw,68px);line-height:1.05}
           <label for="k1">Password you use now</label><input id="k1" type="password" autocomplete="current-password" maxlength="200">
           <label for="k2">New password, at least 8 characters</label><input id="k2" type="password" autocomplete="new-password" maxlength="200">
           <button class="pill full" id="kb">Change password</button></form>
-        <p class="lead" id="kn" hidden>You sign in with Google or Facebook, so there’s no Pluck password to change.</p><p class="msg" id="ks" role="status"></p></section>
+        <p class="lead" id="kn" hidden>You sign in with Google or Facebook, so there’s no GlitchSFX password to change.</p><p class="msg" id="ks" role="status"></p></section>
       <section class="sec end"><h2>Delete your account</h2><p class="lead">This removes your account, your free trials and the list of videos in this browser. It can’t be undone. If you have the monthly plan, it stops right away.</p>
         <div class="acts"><button type="button" class="pill line" id="d1">Delete my account</button></div>
         <form class="keys" id="df" hidden novalidate><div id="dp"><label for="dk">Type your password to confirm</label><input id="dk" type="password" autocomplete="current-password" maxlength="200"></div>
@@ -155,7 +155,7 @@ const STAGE=Object.keys(STEPS).slice(1,5),DONE={state:'done',files:[{'name': 'Ri
 const api=async(p,b)=>{if(b){asked=0;return{id:'example'+Date.now()}}return ++asked>STAGE.length*2||!busy?DONE:{state:'working',step:STAGE[Math.floor((asked-1)/2)]}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 /* ---------- the list of videos: kept in this browser only ---------- */
-const KEY=()=>'pluck-videos:'+A.email, save=()=>{V=V.slice(0,50);localStorage.setItem(KEY(),JSON.stringify(V));list()};
+const KEY=()=>'glitchsfx-videos:'+A.email, save=()=>{V=V.slice(0,50);localStorage.setItem(KEY(),JSON.stringify(V));list()};
 const gone=v=>v.state==='done'&&Date.now()-v.end>3600e3;
 function list(){
   $('vids').textContent='';$('vids').hidden=$('vn').hidden=!V.length;$('none').hidden=!!V.length;
@@ -228,9 +228,9 @@ addEventListener('hashchange',view);
 (async()=>{try{A=await Account.get()}catch(e){document.body.textContent=e.message;document.body.classList.add('in');return}
   if(!A)return location.replace('signup.html?login');
   $('preview').hidden=Account.mode!=='preview';try{V=JSON.parse(localStorage.getItem(KEY()))||[]}catch{}meter();list();view();document.body.classList.add('in');
-  if(sessionStorage.getItem('pluck-next')==='checkout.html'){sessionStorage.removeItem('pluck-next');if(A.plan!=='pro')return location.replace('checkout.html')}
+  if(sessionStorage.getItem('glitchsfx-next')==='checkout.html'){sessionStorage.removeItem('glitchsfx-next');if(A.plan!=='pro')return location.replace('checkout.html')}
   if(new URLSearchParams(location.search).has('paid')){history.replaceState(null,'','dashboard.html#plan');view();$('pm').textContent=A.plan==='pro'?'Thank you. Your monthly plan is on.':'Your payment is being confirmed. This can take a minute, then reload this page.'}
-  const p=sessionStorage.getItem('pluck-link');sessionStorage.removeItem('pluck-link');const w=V.find(v=>v.state==='working');
+  const p=sessionStorage.getItem('glitchsfx-link');sessionStorage.removeItem('glitchsfx-link');const w=V.find(v=>v.state==='working');
   if(w){if(p)$('url').value=p;follow(w)}else if(p)start(p)})();
 </script>
 </body>
