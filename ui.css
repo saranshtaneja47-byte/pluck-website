@@ -30,3 +30,6 @@ button[aria-busy=true]{cursor:progress}
  button[aria-busy=true]::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border:2.5px solid #fff;border-right-color:transparent;border-radius:50%;animation:turn .7s linear infinite}
  .ghost[aria-busy=true]::after,[data-who=facebook][aria-busy=true]::after,.line[aria-busy=true]::after{border-color:#15181D;border-right-color:transparent}
 }
+/* small phones: the name, Menu and the button fit side by side */
+@media(max-width:420px){header .logo{flex:none;font-size:19px;gap:7px}header .logo .mark{width:25px;height:25px}header #menu{flex:none;padding:0 6px;font-size:14px}header.nav{gap:6px}header.site{gap:8px}header.nav .pill,header.site .up{flex:none;padding-left:11px;padding-right:11px;font-size:14px;white-space:nowrap}}
+@media(max-width:350px){header.nav,header.site{padding-left:14px;padding-right:14px;gap:3px}header .logo{font-size:18px}header.nav .pill,header.site .up{padding-left:9px;padding-right:9px}}
