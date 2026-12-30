@@ -5,7 +5,7 @@ header.site #menu{display:none}header.site .up{white-space:nowrap}
  header.site #menu{display:block;margin:0;background:none;color:inherit;min-height:44px;padding:0 12px;font-weight:700;font-size:15px}header.site #menu:hover{background:none;color:inherit}
  header.site.open nav{display:grid;gap:0;position:absolute;left:0;right:0;top:100%;padding:0 20px 12px;background:var(--band);box-shadow:0 18px 24px -18px rgba(21,24,29,.5)}
  header.site.open nav a{display:block;padding:13px 0;border-top:1px solid rgba(255,255,255,.28);font-size:17px}}
-@media (min-width:761px){header.site .inmenu{display:none}}
+@media (min-width:761px){header.site .inmenu{display:none}#menu+.up,.links+#menu+#join{margin-left:auto}}   /* logged in: no "Log in" beside it, so the button itself goes to the right */
 button[aria-busy=true]{cursor:progress}
 @media (prefers-reduced-motion:reduce){*,::before,::after,::backdrop{transition:none!important;animation:none!important}}
 @media (prefers-reduced-motion:no-preference){
